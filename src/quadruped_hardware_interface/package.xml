@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>quadruped_hardware_interface</name>
+  <version>0.1.0</version>
+  <description>
+    C++17 ros2_control SystemInterface for the Dingo-X 12-DOF adaptive quadruped,
+    implementing dual 1 Mbps Feetech STS3250 half-duplex TTL UART communication
+    and exact coaxial 28T:32T + planar 4-bar KFE linkage kinematics.
+  </description>
+  <maintainer email="omar.mwafy@dingo-x.local">Omar Mwafy</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>quadruped_interfaces</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

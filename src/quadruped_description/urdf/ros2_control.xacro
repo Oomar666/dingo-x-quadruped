@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    Dingo-X ros2_control Configuration
+      - use_sim:=true  -> gz_ros2_control/GazeboSimSystem + GazeboSimROS2ControlPlugin
+      - use_sim:=false -> quadruped_hardware_interface/DingoXHardwareInterface (Dual 1 Mbps STS3250 UART)
+    Exact canonical 12-joint order: [fl_haa..fl_kfe, fr_haa..fr_kfe, rl_haa..rl_kfe, rr_haa..rr_kfe]
+    Initial joint state values set to locked trailing-knee nominal pose q_nom = [0.0, +0.7503, -1.4470] rad.
+  -->
+
+  <xacro:macro name="dingo_x_control_joint" params="name lower upper init_pos">
+    <joint name="${name}">
+      <command_interface name="position">
+        <param name="min">${lower}</param>
+        <param name="max">${upper}</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">${init_pos}</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="dingo_x_ros2_control" params="use_sim:=true controllers_yaml">
+    <ros2_control name="DingoXSystem" type="system">
+      <hardware>
+        <xacro:if value="${use_sim}">
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+          <param name="position_proportional_gain">0.5</param>
+        </xacro:if>
+        <xacro:unless value="${use_sim}">
+          <plugin>quadruped_hardware_interface/DingoXHardwareInterface</plugin>
+          <param name="left_uart_port">/dev/ttyAMA1</param>
+          <param name="right_uart_port">/dev/ttyAMA2</param>
+          <param name="baud_rate">1000000</param>
+          <param name="control_rate_hz">200.0</param>
+        </xacro:unless>
+      </hardware>
+
+      <!-- Front-Left (indices 0, 1, 2) -->
+      <xacro:dingo_x_control_joint name="fl_haa_joint" lower="${haa_lower}" upper="${haa_upper}" init_pos="${haa_nom}"/>
+      <xacro:dingo_x_control_joint name="fl_hfe_joint" lower="${hfe_lower}" upper="${hfe_upper}" init_pos="${hfe_nom}"/>
+      <xacro:dingo_x_control_joint name="fl_kfe_joint" lower="${kfe_lower}" upper="${kfe_upper}" init_pos="${kfe_nom}"/>
+
+      <!-- Front-Right (indices 3, 4, 5) -->
+      <xacro:dingo_x_control_joint name="fr_haa_joint" lower="${haa_lower}" upper="${haa_upper}" init_pos="${haa_nom}"/>
+      <xacro:dingo_x_control_joint name="fr_hfe_joint" lower="${hfe_lower}" upper="${hfe_upper}" init_pos="${hfe_nom}"/>
+      <xacro:dingo_x_control_joint name="fr_kfe_joint" lower="${kfe_lower}" upper="${kfe_upper}" init_pos="${kfe_nom}"/>
+
+      <!-- Rear-Left (indices 6, 7, 8) -->
+      <xacro:dingo_x_control_joint name="rl_haa_joint" lower="${haa_lower}" upper="${haa_upper}" init_pos="${haa_nom}"/>
+      <xacro:dingo_x_control_joint name="rl_hfe_joint" lower="${hfe_lower}" upper="${hfe_upper}" init_pos="${hfe_nom}"/>
+      <xacro:dingo_x_control_joint name="rl_kfe_joint" lower="${kfe_lower}" upper="${kfe_upper}" init_pos="${kfe_nom}"/>
+
+      <!-- Rear-Right (indices 9, 10, 11) -->
+      <xacro:dingo_x_control_joint name="rr_haa_joint" lower="${haa_lower}" upper="${haa_upper}" init_pos="${haa_nom}"/>
+      <xacro:dingo_x_control_joint name="rr_hfe_joint" lower="${hfe_lower}" upper="${hfe_upper}" init_pos="${hfe_nom}"/>
+      <xacro:dingo_x_control_joint name="rr_kfe_joint" lower="${kfe_lower}" upper="${kfe_upper}" init_pos="${kfe_nom}"/>
+    </ros2_control>
+
+    <xacro:if value="${use_sim}">
+      <gazebo>
+        <plugin filename="libgz_ros2_control-system.so"
+                name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+          <parameters>${controllers_yaml}</parameters>
+        </plugin>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+</robot>

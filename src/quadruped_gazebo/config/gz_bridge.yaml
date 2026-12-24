@@ -1,0 +1,44 @@
+# ros_gz_bridge Configuration for Dingo-X (ROS 2 Humble <-> Ignition Gazebo Fortress 6.18)
+# Locked to docs/ARCHITECTURE_CONTRACT.md Section 5.3.
+
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "ignition.msgs.Clock"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/imu/data_raw"
+  gz_topic_name: "/imu/data_raw"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "ignition.msgs.IMU"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/quadruped/gz_contacts/fl"
+  gz_topic_name: "/quadruped/gz_contacts/fl"
+  ros_type_name: "ros_gz_interfaces/msg/Contacts"
+  gz_type_name: "ignition.msgs.Contacts"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/quadruped/gz_contacts/fr"
+  gz_topic_name: "/quadruped/gz_contacts/fr"
+  ros_type_name: "ros_gz_interfaces/msg/Contacts"
+  gz_type_name: "ignition.msgs.Contacts"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/quadruped/gz_contacts/rl"
+  gz_topic_name: "/quadruped/gz_contacts/rl"
+  ros_type_name: "ros_gz_interfaces/msg/Contacts"
+  gz_type_name: "ignition.msgs.Contacts"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/quadruped/gz_contacts/rr"
+  gz_topic_name: "/quadruped/gz_contacts/rr"
+  ros_type_name: "ros_gz_interfaces/msg/Contacts"
+  gz_type_name: "ignition.msgs.Contacts"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/odom/ground_truth"
+  gz_topic_name: "/odom/ground_truth"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "ignition.msgs.Odometry"
+  direction: GZ_TO_ROS

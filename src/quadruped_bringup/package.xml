@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>quadruped_bringup</name>
+  <version>1.0.0</version>
+  <description>
+    Centralized bringup launch files, master parameter configuration, and
+    standalone nominal-pose holding node for the Dingo-X 12-DOF Adaptive
+    Quadruped (ROS 2 Humble + Gazebo Fortress 6.18 + ros2_control).
+  </description>
+  <maintainer email="mar@dingo-x.local">Dingo-X Engineering</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>gz_ros2_control</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>position_controllers</exec_depend>
+  <exec_depend>quadruped_balance_controller</exec_depend>
+  <exec_depend>quadruped_contact_monitor</exec_depend>
+  <exec_depend>quadruped_description</exec_depend>
+  <exec_depend>quadruped_gait_controller</exec_depend>
+  <exec_depend>quadruped_gazebo</exec_depend>
+  <exec_depend>quadruped_hardware_interface</exec_depend>
+  <exec_depend>quadruped_interfaces</exec_depend>
+  <exec_depend>quadruped_kinematics</exec_depend>
+  <exec_depend>quadruped_state_estimation</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

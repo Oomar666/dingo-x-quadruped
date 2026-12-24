@@ -1,0 +1,171 @@
+<?xml version="1.0" ?>
+<!--
+  Dingo-X Benchmark World 2: Smooth 12-Degree Incline Ramp (mu = 0.95)
+    - Flat approach: x in [-1.55, +0.45], z = 0.0000 m
+    - 12 deg incline ramp: L = 1.60 m, t = 0.06 m, pitch = -0.20943951 rad
+      Top surface rises flush from (0.450000, 0, 0.000000) to (2.015036, 0, 0.332659)
+      with ZERO step/lip at x = 0.45 and x = 2.015036.
+    - Flat top plateau: L = 1.20 m, x in [2.015036, 3.215036], top at z = 0.332659 m.
+-->
+<sdf version="1.8">
+  <world name="ramp">
+    <gravity>0 0 -9.81</gravity>
+
+    <physics name="dart_500hz" type="dart">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Headless-safe Ignition Gazebo Fortress system plugins -->
+    <plugin filename="libignition-gazebo-physics-system.so"
+            name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="libignition-gazebo-user-commands-system.so"
+            name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so"
+            name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-imu-system.so"
+            name="ignition::gazebo::systems::Imu"/>
+    <plugin filename="libignition-gazebo-contact-system.so"
+            name="ignition::gazebo::systems::Contact"/>
+    <plugin filename="libignition-gazebo-apply-link-wrench-system.so"
+            name="ignition::gazebo::systems::ApplyLinkWrench"/>
+
+    <scene>
+      <ambient>0.65 0.67 0.70 1.0</ambient>
+      <background>0.88 0.91 0.95 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="studio_key_light">
+      <cast_shadows>true</cast_shadows>
+      <pose>2.0 -3.0 8.0 0 0 0</pose>
+      <diffuse>0.95 0.95 0.93 1.0</diffuse>
+      <specular>0.30 0.30 0.30 1.0</specular>
+      <direction>-0.35 0.40 -0.85</direction>
+    </light>
+
+    <!-- Lower safety floor below ramp assembly so there is zero coplanar contact at x = 0.45 -->
+    <model name="safety_floor">
+      <static>true</static>
+      <link name="link">
+        <pose>0 0 -0.10 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>40 40</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>0.90</mu><mu2>0.90</mu2></ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>40 40</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.62 0.64 0.67 1.0</ambient>
+            <diffuse>0.66 0.68 0.71 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Seamless Approach + 12 deg Ramp + Flat Top Plateau (all mu = 0.95) -->
+    <model name="ramp_course">
+      <static>true</static>
+
+      <!-- Flat approach slab: x in [-1.55, +0.45], y in [-1.0, +1.0], top at z = 0.0000 -->
+      <link name="approach_pad">
+        <pose>-0.55 0.0 -0.05 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>2.00 2.00 0.10</size></box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>0.95</mu><mu2>0.95</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>200.0</kd></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>2.00 2.00 0.10</size></box>
+          </geometry>
+          <material>
+            <ambient>0.74 0.76 0.78 1.0</ambient>
+            <diffuse>0.78 0.80 0.82 1.0</diffuse>
+            <specular>0.12 0.12 0.12 1.0</specular>
+          </material>
+        </visual>
+      </link>
+
+      <!-- 12 deg incline ramp: L = 1.60 m, t = 0.06 m, pitch = -0.20943951 rad (-12 deg)
+           Exact box center = (1.238755, 0, 0.136985) so top surface connects
+           (0.450000, 0, 0.000000) to (2.015036, 0, 0.332659) with zero step/lip. -->
+      <link name="incline_12deg">
+        <pose>1.238755 0.0 0.136985 0 -0.20943951 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>1.60 2.00 0.06</size></box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>0.95</mu><mu2>0.95</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>200.0</kd></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>1.60 2.00 0.06</size></box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.56 0.34 1.0</ambient>
+            <diffuse>0.82 0.60 0.38 1.0</diffuse>
+            <specular>0.15 0.15 0.15 1.0</specular>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Flat top plateau: L = 1.20 m, x in [2.015036, 3.215036], top at z = 0.332659 m -->
+      <link name="top_plateau">
+        <pose>2.615036 0.0 0.166329 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>1.20 2.00 0.332659</size></box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>0.95</mu><mu2>0.95</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>200.0</kd></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>1.20 2.00 0.332659</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.68 0.62 1.0</ambient>
+            <diffuse>0.58 0.72 0.65 1.0</diffuse>
+            <specular>0.12 0.12 0.12 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

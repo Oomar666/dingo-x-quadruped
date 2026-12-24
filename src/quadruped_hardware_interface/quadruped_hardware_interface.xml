@@ -1,0 +1,10 @@
+<library path="quadruped_hardware_interface">
+  <class name="quadruped_hardware_interface/DingoXHardwareInterface"
+         type="quadruped_hardware_interface::DingoXHardwareInterface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Dingo-X 12-DOF quadruped ros2_control SystemInterface for dual 1 Mbps Feetech STS3250
+      half-duplex TTL servos with coaxial 28T:32T spur gear and planar 4-bar KFE linkage.
+    </description>
+  </class>
+</library>

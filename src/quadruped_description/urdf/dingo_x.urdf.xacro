@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot name="dingo_x" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    Dingo-X Top-Level Robot Description (REP-103)
+    Arguments:
+      - use_sim          : true (Gazebo Fortress gz_ros2_control) | false (STS3250 hardware HAL)
+      - enable_payload   : false (2.930 kg nominal) | true (3.180 kg gross w/ +0.25 kg top payload)
+      - controllers_yaml : absolute path to ros2_control controllers YAML
+  -->
+  <xacro:arg name="use_sim" default="true"/>
+  <xacro:arg name="enable_payload" default="false"/>
+  <xacro:arg name="controllers_yaml" default="$(find quadruped_description)/config/controllers.yaml"/>
+
+  <xacro:include filename="properties.xacro"/>
+  <xacro:include filename="materials.xacro"/>
+  <xacro:include filename="chassis.xacro"/>
+  <xacro:include filename="leg.xacro"/>
+  <xacro:include filename="ros2_control.xacro"/>
+
+  <!-- Chassis & IMU -->
+  <xacro:dingo_x_chassis enable_payload="$(arg enable_payload)"/>
+
+  <!-- Four 3-DOF Legs in Canonical Order: FL, FR, RL, RR -->
+  <xacro:dingo_x_leg prefix="fl" x_sign="1"  y_sign="1"/>
+  <xacro:dingo_x_leg prefix="fr" x_sign="1"  y_sign="-1"/>
+  <xacro:dingo_x_leg prefix="rl" x_sign="-1" y_sign="1"/>
+  <xacro:dingo_x_leg prefix="rr" x_sign="-1" y_sign="-1"/>
+
+  <!-- ros2_control Interface & Gazebo Fortress Plugin -->
+  <xacro:dingo_x_ros2_control
+    use_sim="$(arg use_sim)"
+    controllers_yaml="$(arg controllers_yaml)"/>
+
+  <!-- Gazebo Fortress Ground-Truth Odometry Publisher (100 Hz, 3D world -> base_link) -->
+  <xacro:if value="$(arg use_sim)">
+    <gazebo>
+      <plugin filename="libignition-gazebo-odometry-publisher-system.so"
+              name="ignition::gazebo::systems::OdometryPublisher">
+        <odom_frame>world</odom_frame>
+        <robot_base_frame>base_link</robot_base_frame>
+        <odom_publish_frequency>100</odom_publish_frequency>
+        <odom_topic>/odom/ground_truth</odom_topic>
+        <dimensions>3</dimensions>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+</robot>

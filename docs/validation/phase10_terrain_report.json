@@ -1,0 +1,103 @@
+{
+  "timestamp_utc": "2026-12-24T14:25:14.275576+00:00",
+  "phase": 10,
+  "suite": "terrain_adaptation_and_contact_reflexes",
+  "overall_status": "PASS",
+  "plot_path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/docs/validation/phase10_terrain_adaptation.png",
+  "checks": [
+    {
+      "name": "obstacles_slats_traversal",
+      "status": "PASS",
+      "detail": "dx=0.447 m (>0.25), 4-feet-active=True, max|roll|=14.69 deg (<18), max|pitch|=17.39 deg (<18), min_z=0.208 m (>0.14), early=22, late=24",
+      "data": {
+        "gait_mode": 2,
+        "vx_cmd_mps": 0.12,
+        "walk_duration_s": 7.0,
+        "dx_travel_m": 0.4469,
+        "max_abs_roll_deg": 14.687,
+        "max_abs_pitch_deg": 17.389,
+        "roll_rmse_deg": 7.049,
+        "pitch_rmse_deg": 5.583,
+        "min_z_m": 0.2077,
+        "mean_z_m": 0.2188,
+        "min_stability_margin_m": -0.1675,
+        "mean_stability_margin_m": -0.0479,
+        "contact_sample_count": 700,
+        "all_4_feet_active": true,
+        "per_leg_contact_samples": {
+          "fl": 276,
+          "fr": 226,
+          "rl": 472,
+          "rr": 440
+        },
+        "per_leg_contact_duty": {
+          "fl": 0.394,
+          "fr": 0.323,
+          "rl": 0.674,
+          "rr": 0.629
+        },
+        "early_touchdown_events": 22,
+        "late_touchdown_events": 24,
+        "per_leg_early_events": {
+          "fl": 1,
+          "fr": 0,
+          "rl": 13,
+          "rr": 8
+        },
+        "per_leg_late_events": {
+          "fl": 10,
+          "fr": 11,
+          "rl": 1,
+          "rr": 2
+        }
+      }
+    },
+    {
+      "name": "uneven_cobbles_traversal",
+      "status": "PASS",
+      "detail": "dx=0.449 m (>0.25), 4-feet-active=True, max|roll|=16.92 deg (<18), max|pitch|=12.79 deg (<18), min_z=0.210 m (>0.14), early=22, late=24",
+      "data": {
+        "gait_mode": 2,
+        "vx_cmd_mps": 0.12,
+        "walk_duration_s": 7.0,
+        "dx_travel_m": 0.4492,
+        "max_abs_roll_deg": 16.916,
+        "max_abs_pitch_deg": 12.795,
+        "roll_rmse_deg": 7.456,
+        "pitch_rmse_deg": 5.517,
+        "min_z_m": 0.2098,
+        "mean_z_m": 0.2208,
+        "min_stability_margin_m": -0.1541,
+        "mean_stability_margin_m": -0.0474,
+        "contact_sample_count": 700,
+        "all_4_feet_active": true,
+        "per_leg_contact_samples": {
+          "fl": 224,
+          "fr": 235,
+          "rl": 470,
+          "rr": 480
+        },
+        "per_leg_contact_duty": {
+          "fl": 0.32,
+          "fr": 0.336,
+          "rl": 0.671,
+          "rr": 0.686
+        },
+        "early_touchdown_events": 22,
+        "late_touchdown_events": 24,
+        "per_leg_early_events": {
+          "fl": 0,
+          "fr": 0,
+          "rl": 10,
+          "rr": 12
+        },
+        "per_leg_late_events": {
+          "fl": 11,
+          "fr": 10,
+          "rl": 1,
+          "rr": 2
+        }
+      }
+    }
+  ]
+}

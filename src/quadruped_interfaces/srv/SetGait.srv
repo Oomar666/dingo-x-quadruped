@@ -1,0 +1,7 @@
+# Request a gait mode transition with optional frequency and step-height overrides.
+uint8 mode
+float64 frequency_hz                       # 0.0 keeps default
+float64 step_height_m                      # 0.0 keeps default
+---
+bool success
+string message

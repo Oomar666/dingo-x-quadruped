@@ -1,0 +1,213 @@
+<?xml version="1.0" ?>
+<!--
+  Dingo-X Benchmark World 6: 10-Degree Lateral Roll Cross-Slope (mu = 0.95)
+    - Flat spawn pad: x in [-1.20, +0.40], z = 0.0000 m
+    - Smooth 2-strip entry twist (3.33 deg, 6.67 deg over x in [0.40, 0.60],
+      <= 6.6 mm per step at foot track y = +-0.113 m, centerline flush at z = 0.0)
+    - Main 10.0 deg roll cross-slope: x in [0.60, 2.40], roll = +0.174533 rad (+10 deg),
+      W = 2.00 m, centerline flush at z = 0.0, mu = 0.95
+    - Symmetric 2-strip exit twist (6.67 deg, 3.33 deg over x in [2.40, 2.60])
+      into flat exit pad (x in [2.60, 3.80], z = 0.0)
+-->
+<sdf version="1.8">
+  <world name="cross_slope">
+    <gravity>0 0 -9.81</gravity>
+
+    <physics name="dart_500hz" type="dart">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Headless-safe Ignition Gazebo Fortress system plugins -->
+    <plugin filename="libignition-gazebo-physics-system.so"
+            name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="libignition-gazebo-user-commands-system.so"
+            name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so"
+            name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-imu-system.so"
+            name="ignition::gazebo::systems::Imu"/>
+    <plugin filename="libignition-gazebo-contact-system.so"
+            name="ignition::gazebo::systems::Contact"/>
+    <plugin filename="libignition-gazebo-apply-link-wrench-system.so"
+            name="ignition::gazebo::systems::ApplyLinkWrench"/>
+
+    <scene>
+      <ambient>0.65 0.67 0.70 1.0</ambient>
+      <background>0.88 0.91 0.95 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="studio_key_light">
+      <cast_shadows>true</cast_shadows>
+      <pose>2.0 -3.0 8.0 0 0 0</pose>
+      <diffuse>0.95 0.95 0.93 1.0</diffuse>
+      <specular>0.30 0.30 0.30 1.0</specular>
+      <direction>-0.35 0.40 -0.85</direction>
+    </light>
+
+    <!-- Lower safety floor below sloped slabs -->
+    <model name="safety_floor">
+      <static>true</static>
+      <link name="link">
+        <pose>0 0 -0.35 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <plane><normal>0 0 1</normal><size>40 40</size></plane>
+          </geometry>
+          <surface>
+            <friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane><normal>0 0 1</normal><size>40 40</size></plane>
+          </geometry>
+          <material>
+            <ambient>0.62 0.64 0.67 1.0</ambient>
+            <diffuse>0.66 0.68 0.71 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Cross-slope course (mu = 0.95 throughout) -->
+    <model name="cross_slope_course">
+      <static>true</static>
+
+      <!-- Flat spawn pad: x in [-1.20, +0.40], top at z = 0.0 -->
+      <link name="spawn_pad">
+        <pose>-0.40 0.0 -0.03 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>1.60 2.00 0.06</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.95</mu><mu2>0.95</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.60 2.00 0.06</size></box></geometry>
+          <material>
+            <ambient>0.74 0.76 0.78 1.0</ambient>
+            <diffuse>0.78 0.80 0.82 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Entry transition strip 1: x in [0.40, 0.50], roll = +3.33 deg (+0.058178 rad) -->
+      <link name="entry_strip_1">
+        <pose>0.45 0.001744 -0.029949 0.058178 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.10 2.00 0.06</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.95</mu><mu2>0.95</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.10 2.00 0.06</size></box></geometry>
+          <material>
+            <ambient>0.68 0.71 0.75 1.0</ambient>
+            <diffuse>0.72 0.75 0.79 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Entry transition strip 2: x in [0.50, 0.60], roll = +6.67 deg (+0.116355 rad) -->
+      <link name="entry_strip_2">
+        <pose>0.55 0.003483 -0.029797 0.116355 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.10 2.00 0.06</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.95</mu><mu2>0.95</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.10 2.00 0.06</size></box></geometry>
+          <material>
+            <ambient>0.62 0.67 0.73 1.0</ambient>
+            <diffuse>0.66 0.71 0.77 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Main 10.0 deg lateral roll cross-slope: x in [0.60, 2.40], roll = +0.174533 rad -->
+      <link name="main_cross_slope_10deg">
+        <pose>1.50 0.005209 -0.029544 0.174533 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>1.80 2.00 0.06</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.95</mu><mu2>0.95</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.80 2.00 0.06</size></box></geometry>
+          <material>
+            <ambient>0.48 0.58 0.72 1.0</ambient>
+            <diffuse>0.52 0.62 0.76 1.0</diffuse>
+            <specular>0.15 0.15 0.15 1.0</specular>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Exit transition strip 1: x in [2.40, 2.50], roll = +6.67 deg -->
+      <link name="exit_strip_1">
+        <pose>2.45 0.003483 -0.029797 0.116355 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.10 2.00 0.06</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.95</mu><mu2>0.95</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.10 2.00 0.06</size></box></geometry>
+          <material>
+            <ambient>0.62 0.67 0.73 1.0</ambient>
+            <diffuse>0.66 0.71 0.77 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Exit transition strip 2: x in [2.50, 2.60], roll = +3.33 deg -->
+      <link name="exit_strip_2">
+        <pose>2.55 0.001744 -0.029949 0.058178 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.10 2.00 0.06</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.95</mu><mu2>0.95</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.10 2.00 0.06</size></box></geometry>
+          <material>
+            <ambient>0.68 0.71 0.75 1.0</ambient>
+            <diffuse>0.72 0.75 0.79 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Flat exit pad: x in [2.60, 3.80], top at z = 0.0 -->
+      <link name="exit_pad">
+        <pose>3.20 0.0 -0.03 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>1.20 2.00 0.06</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.95</mu><mu2>0.95</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.20 2.00 0.06</size></box></geometry>
+          <material>
+            <ambient>0.55 0.68 0.62 1.0</ambient>
+            <diffuse>0.58 0.72 0.65 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

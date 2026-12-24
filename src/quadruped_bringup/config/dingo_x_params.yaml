@@ -1,0 +1,162 @@
+# =============================================================================
+# Dingo-X Master ROS 2 Parameter Configuration
+# =============================================================================
+# Single-Source-of-Truth runtime parameters implementing Section 5.6 of
+# docs/ARCHITECTURE_CONTRACT.md and cad/specs/dingo_x_cad_params.yaml verbatim.
+#
+# Loaded via /** wildcard so every Phase 5-10 node inherits identical geometry,
+# nominal trailing-knee pose, locked ROM limits, 4-bar linkage parameters,
+# gait envelope, IMU filter constants, balance PID gains, and contact reflex
+# thresholds with zero duplicated magic constants.
+# =============================================================================
+
+/**:
+  ros__parameters:
+    # -------------------------------------------------------------------------
+    # Robot Geometry, Nominal Standing Pose & Locked Joint ROM (Section 2 & 5.6)
+    # -------------------------------------------------------------------------
+    robot:
+      l_body_x: 0.2233       # Front-to-rear HAA pivot spacing (±0.11165 m)
+      w_body_y: 0.1220       # Left-to-right HAA pivot spacing (±0.06100 m)
+      l1: 0.0520             # Lateral hip offset HAA -> sagittal leg plane (m)
+      l2: 0.1300             # Thigh length HFE -> KFE (m)
+      l3: 0.1381             # Shin length KFE -> foot sphere center (m)
+      r_foot: 0.0140         # Hemispherical compliant TPU foot radius (m)
+      h_nom: 0.2150          # Nominal standing hip height above ground (m)
+      h_crouch: 0.1450       # Deep crouch recovery height above ground (m)
+      q_nom: [0.0, 0.7503, -1.4470]  # Trailing-knee ('<<') [HAA, HFE, KFE] rad
+      joint_names:
+        - fl_haa_joint
+        - fl_hfe_joint
+        - fl_kfe_joint
+        - fr_haa_joint
+        - fr_hfe_joint
+        - fr_kfe_joint
+        - rl_haa_joint
+        - rl_hfe_joint
+        - rl_kfe_joint
+        - rr_haa_joint
+        - rr_hfe_joint
+        - rr_kfe_joint
+      joint_limits:
+        haa: [-0.61, 0.61]   # ±35 deg
+        hfe: [-0.70, 1.57]   # -40..+90 deg
+        kfe: [-2.53, -0.52]  # -145..-30 deg
+      actuator:
+        effort_limit_nm: 3.68
+        continuous_torque_nm: 1.57
+        velocity_limit_rads: 7.87
+        thermal_warning_temp_c: 65.0
+      four_bar:
+        r_crank_m: 0.0440
+        r_bellcrank_m: 0.0380
+        l_rod_m: 0.1380
+        phi_bell_rad: 3.036873
+        i_gear: 1.1428571428571428  # 32 / 28 external spur gear ratio
+        rotation_sign: -1.0         # External spur gear inversion
+        mechanical_efficiency: 0.90
+        assembly_branch: 1
+
+    # -------------------------------------------------------------------------
+    # Gait Scheduler Parameters (Section 5.6)
+    # -------------------------------------------------------------------------
+    gait:
+      trot:
+        frequency_hz: 1.6
+        duty_factor: 0.50
+        max_stride_m: 0.11
+        step_height_m: 0.038
+      crawl:
+        frequency_hz: 0.65
+        duty_factor: 0.75
+        max_stride_m: 0.08
+        step_height_m: 0.035
+
+    # -------------------------------------------------------------------------
+    # Acceleration-Gated IMU Complementary Filter (Section 5.6)
+    # -------------------------------------------------------------------------
+    imu_filter:
+      alpha: 0.996                      # tau = 1.25 s @ 200 Hz (fc = 0.13 Hz) rejects 1.6 Hz trot accel
+      accel_gate_min_g: 0.92
+      accel_gate_max_g: 1.08
+      max_accel_fusion_gyro_rads: 0.80  # Dual gate: reject lever-arm accel during fast oscillations
+      bias_learning_rate: 0.002
+
+    # -------------------------------------------------------------------------
+    # Decoupled Roll / Pitch Body-Leveling PID (Section 5.6)
+    # -------------------------------------------------------------------------
+    balance_pid:
+      roll_kp: 0.40
+      roll_ki: 2.20
+      roll_kd: 0.035
+      pitch_kp: 0.40
+      pitch_ki: 2.20
+      pitch_kd: 0.035
+      deriv_lpf_hz: 15.0
+      max_corr_rad: 0.26
+      anti_windup_limit: 0.26
+
+    # -------------------------------------------------------------------------
+    # Foot Contact Detection & Terrain-Adaptation Reflexes (Section 5.6)
+    # -------------------------------------------------------------------------
+    contact_monitor:
+      force_threshold_n: 1.5
+      debounce_cycles: 2
+      early_phase_min: 0.55
+      late_phase_min: 0.16
+      late_phase_max: 0.72
+      max_stepdown_m: 0.025
+      stepdown_rate_mps: 0.10
+
+# =============================================================================
+# Per-Node Configuration Sections (Phases 5-10)
+# =============================================================================
+
+stand_hold_node:
+  ros__parameters:
+    publish_rate_hz: 50.0
+    ramp_duration_s: 0.5
+    start_tolerance_rad: 0.02
+    joint_state_wait_timeout_s: 0.5
+    command_topic: "/position_controller/commands"
+    joint_states_topic: "/joint_states"
+
+ik_solver_node:
+  ros__parameters:
+    control_rate_hz: 100.0
+    use_four_bar_mapping: false  # Open serial chain in Gazebo; true for HAL mapping
+    enable_workspace_clamp: true
+    foot_targets_topic: "/quadruped/foot_targets"
+    body_pose_cmd_topic: "/quadruped/body_pose_cmd"
+    command_topic: "/position_controller/commands"
+
+gait_controller_node:
+  ros__parameters:
+    control_rate_hz: 100.0
+    initial_mode: 0              # 0=STAND, 1=CRAWL, 2=TROT, 3=CROUCH, 4=ESTOP
+    cmd_vel_timeout_s: 1.0
+    max_vx_mps: 0.35
+    max_vy_mps: 0.18
+    max_vyaw_rads: 0.80
+
+imu_estimator_node:
+  ros__parameters:
+    input_rate_hz: 200.0
+    output_rate_hz: 100.0
+    broadcast_odom_tf: true
+    odom_frame_id: "odom"
+    base_frame_id: "base_link"
+    calibration_duration_s: 1.0
+
+balance_controller_node:
+  ros__parameters:
+    control_rate_hz: 100.0
+    hud_rate_hz: 20.0
+    enable_body_leveling: true
+    enable_contact_reflex: true
+    base_frame_id: "base_link"
+
+contact_monitor_node:
+  ros__parameters:
+    control_rate_hz: 100.0
+    base_frame_id: "base_link"

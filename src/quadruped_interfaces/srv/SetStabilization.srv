@@ -1,0 +1,6 @@
+# Enable or disable active body-leveling PID and foot-contact reflex loops independently.
+bool enable_body_leveling
+bool enable_contact_reflex
+---
+bool success
+string message

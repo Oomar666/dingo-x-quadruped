@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    Dingo-X Chassis Macro: base_link + imu_link + Gazebo Fortress IMU sensor
+  -->
+  <xacro:macro name="dingo_x_chassis" params="enable_payload:=false">
+    <!-- ==================== base_link ==================== -->
+    <link name="base_link">
+      <xacro:if value="${enable_payload}">
+        <inertial>
+          <origin xyz="${base_com_x_gross} ${base_com_y_gross} ${base_com_z_gross}" rpy="0 0 0"/>
+          <mass value="${base_mass_gross}"/>
+          <inertia
+            ixx="${base_ixx_gross}" ixy="${base_ixy_gross}" ixz="${base_ixz_gross}"
+            iyy="${base_iyy_gross}" iyz="${base_iyz_gross}" izz="${base_izz_gross}"/>
+        </inertial>
+      </xacro:if>
+      <xacro:unless value="${enable_payload}">
+        <inertial>
+          <origin xyz="${base_com_x_nom} ${base_com_y_nom} ${base_com_z_nom}" rpy="0 0 0"/>
+          <mass value="${base_mass_nom}"/>
+          <inertia
+            ixx="${base_ixx_nom}" ixy="${base_ixy_nom}" ixz="${base_ixz_nom}"
+            iyy="${base_iyy_nom}" iyz="${base_iyz_nom}" izz="${base_izz_nom}"/>
+        </inertial>
+      </xacro:unless>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://quadruped_description/meshes/visual/base_link.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="dingo_graphite"/>
+      </visual>
+
+      <!-- Clean simplified chassis box collision for fast, jitter-free DART contacts -->
+      <collision>
+        <origin xyz="${base_col_ox} ${base_col_oy} ${base_col_oz}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${base_col_lx} ${base_col_ly} ${base_col_lz}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Gazebo Fortress visual material styling for chassis -->
+    <gazebo reference="base_link">
+      <visual>
+        <material>
+          <ambient>0.18 0.20 0.23 1.0</ambient>
+          <diffuse>0.22 0.24 0.28 1.0</diffuse>
+          <specular>0.35 0.35 0.38 1.0</specular>
+        </material>
+      </visual>
+    </gazebo>
+
+    <!-- ==================== imu_link & imu_joint ==================== -->
+    <joint name="imu_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="imu_link"/>
+      <origin xyz="${imu_x} ${imu_y} ${imu_z}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="imu_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${imu_mass}"/>
+        <inertia
+          ixx="${imu_inertia}" ixy="0.0" ixz="0.0"
+          iyy="${imu_inertia}" iyz="0.0" izz="${imu_inertia}"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.028 0.028 0.006"/>
+        </geometry>
+        <material name="dingo_anodized_orange"/>
+      </visual>
+    </link>
+
+    <!-- Prevent sdformat from lumping imu_link into base_link -->
+    <gazebo reference="imu_joint">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
+    <!-- Gazebo Fortress 200 Hz IMU Sensor (BMI088 / BNO085 noise profile) -->
+    <gazebo reference="imu_link">
+      <visual>
+        <material>
+          <ambient>0.92 0.36 0.08 1.0</ambient>
+          <diffuse>0.92 0.36 0.08 1.0</diffuse>
+          <specular>0.50 0.35 0.25 1.0</specular>
+        </material>
+      </visual>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>200</update_rate>
+        <visualize>false</visualize>
+        <topic>/imu/data_raw</topic>
+        <gz_frame_id>imu_link</gz_frame_id>
+        <imu>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0015</stddev>
+                <bias_mean>0.0002</bias_mean>
+                <bias_stddev>0.00005</bias_stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0015</stddev>
+                <bias_mean>0.0002</bias_mean>
+                <bias_stddev>0.00005</bias_stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0015</stddev>
+                <bias_mean>0.0002</bias_mean>
+                <bias_stddev>0.00005</bias_stddev>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.015</stddev>
+                <bias_mean>0.005</bias_mean>
+                <bias_stddev>0.001</bias_stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.015</stddev>
+                <bias_mean>0.005</bias_mean>
+                <bias_stddev>0.001</bias_stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.015</stddev>
+                <bias_mean>0.005</bias_mean>
+                <bias_stddev>0.001</bias_stddev>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>

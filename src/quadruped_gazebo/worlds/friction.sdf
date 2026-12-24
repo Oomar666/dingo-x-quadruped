@@ -1,0 +1,110 @@
+<?xml version="1.0" ?>
+<!--
+  Dingo-X Benchmark World 5: 3-Zone Surface Friction Transition (all flush at z = 0.0)
+    - Zone 1 (Launch Pad):      x in [-5.55, +0.45], mu = 0.95 (dark high-grip asphalt)
+    - Zone 2 (Ice / Oil Patch): x in [+0.45, +1.45], mu = 0.25 (light-blue low-friction)
+    - Zone 3 (Recovery Zone):   x in [+1.45, +7.45], mu = 0.90 (matte gray concrete)
+-->
+<sdf version="1.8">
+  <world name="friction">
+    <gravity>0 0 -9.81</gravity>
+
+    <physics name="dart_500hz" type="dart">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Headless-safe Ignition Gazebo Fortress system plugins -->
+    <plugin filename="libignition-gazebo-physics-system.so"
+            name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="libignition-gazebo-user-commands-system.so"
+            name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so"
+            name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-imu-system.so"
+            name="ignition::gazebo::systems::Imu"/>
+    <plugin filename="libignition-gazebo-contact-system.so"
+            name="ignition::gazebo::systems::Contact"/>
+    <plugin filename="libignition-gazebo-apply-link-wrench-system.so"
+            name="ignition::gazebo::systems::ApplyLinkWrench"/>
+
+    <scene>
+      <ambient>0.65 0.67 0.70 1.0</ambient>
+      <background>0.88 0.91 0.95 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="studio_key_light">
+      <cast_shadows>true</cast_shadows>
+      <pose>2.0 -3.0 8.0 0 0 0</pose>
+      <diffuse>0.95 0.95 0.93 1.0</diffuse>
+      <specular>0.35 0.35 0.35 1.0</specular>
+      <direction>-0.35 0.40 -0.85</direction>
+    </light>
+
+    <!-- 3 flush friction slabs with exact seams at x = 0.45 and x = 1.45 -->
+    <model name="friction_zones">
+      <static>true</static>
+
+      <!-- Zone 1: High-grip launch pad (x < 0.45, mu = 0.95) -->
+      <link name="zone1_high_grip">
+        <pose>-2.55 0.0 -0.05 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>6.00 10.00 0.10</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.95</mu><mu2>0.95</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6.00 10.00 0.10</size></box></geometry>
+          <material>
+            <ambient>0.30 0.32 0.35 1.0</ambient>
+            <diffuse>0.34 0.36 0.39 1.0</diffuse>
+            <specular>0.10 0.10 0.10 1.0</specular>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Zone 2: Low-friction ice/oil patch (x in [0.45, 1.45], mu = 0.25) -->
+      <link name="zone2_low_friction_ice">
+        <pose>0.95 0.0 -0.05 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>1.00 10.00 0.10</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.25</mu><mu2>0.25</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.00 10.00 0.10</size></box></geometry>
+          <material>
+            <ambient>0.62 0.84 0.96 1.0</ambient>
+            <diffuse>0.68 0.88 0.98 1.0</diffuse>
+            <specular>0.85 0.92 1.00 1.0</specular>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Zone 3: High-grip recovery zone (x > 1.45, mu = 0.90) -->
+      <link name="zone3_recovery">
+        <pose>4.45 0.0 -0.05 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>6.00 10.00 0.10</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction>
+            <contact><ode><kp>100000.0</kp><kd>200.0</kd></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6.00 10.00 0.10</size></box></geometry>
+          <material>
+            <ambient>0.72 0.74 0.76 1.0</ambient>
+            <diffuse>0.76 0.78 0.80 1.0</diffuse>
+            <specular>0.12 0.12 0.12 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

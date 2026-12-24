@@ -1,0 +1,42 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 200  # Hz (locked per docs/ARCHITECTURE_CONTRACT.md Section 5.1)
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    position_controller:
+      type: position_controllers/JointGroupPositionController
+
+joint_state_broadcaster:
+  ros__parameters:
+    joints:
+      - fl_haa_joint
+      - fl_hfe_joint
+      - fl_kfe_joint
+      - fr_haa_joint
+      - fr_hfe_joint
+      - fr_kfe_joint
+      - rl_haa_joint
+      - rl_hfe_joint
+      - rl_kfe_joint
+      - rr_haa_joint
+      - rr_hfe_joint
+      - rr_kfe_joint
+
+position_controller:
+  ros__parameters:
+    joints:
+      - fl_haa_joint
+      - fl_hfe_joint
+      - fl_kfe_joint
+      - fr_haa_joint
+      - fr_hfe_joint
+      - fr_kfe_joint
+      - rl_haa_joint
+      - rl_hfe_joint
+      - rl_kfe_joint
+      - rr_haa_joint
+      - rr_hfe_joint
+      - rr_kfe_joint

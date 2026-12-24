@@ -1,0 +1,386 @@
+{
+  "timestamp_utc": "2026-12-23T23:16:27.972605+00:00",
+  "workspace": "/home/mar/ros2_portfolio/adaptive_quadruped_ws",
+  "overall_status": "PASS",
+  "part_1_offline_kinematics": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "offline_1_nominal_stand",
+        "status": "PASS",
+        "detail": "q_nom=[0.0, 0.750243, -1.447121], x_knee=-88.64 mm, foot_fl=[-0.0, 0.052, -0.201]",
+        "data": {
+          "q_nom_rad": [
+            0.0,
+            0.75024336,
+            -1.44712056
+          ],
+          "knee_fl_m": [
+            -0.088636,
+            0.052,
+            -0.095098
+          ],
+          "foot_fl_m": [
+            -0.0,
+            0.052,
+            -0.201
+          ]
+        }
+      },
+      {
+        "name": "offline_2_monte_carlo_1000pt",
+        "status": "PASS",
+        "detail": "max=1.127e-16 m, median=2.776e-17 m, all_reachable=True (< 1e-12 m)",
+        "data": {
+          "n_points": 1000,
+          "seed": 42,
+          "all_reachable": true,
+          "max_err_m": 1.1274368112207335e-16,
+          "median_err_m": 2.7755575615628914e-17,
+          "p99_err_m": 6.798699777552591e-17
+        }
+      },
+      {
+        "name": "offline_3_jacobian_fd_200pt",
+        "status": "PASS",
+        "detail": "max |J_ana - J_fd| = 3.840e-10 (< 1e-8)",
+        "data": {
+          "n_poses": 200,
+          "max_abs_err": 3.8398730375921453e-10
+        }
+      },
+      {
+        "name": "offline_4_unreachable_clamping",
+        "status": "PASS",
+        "detail": "All 8 unreachable modes clamped strictly inside ROM; NaN rejected=True",
+        "data": {
+          "cases_checked": 8,
+          "nan_rejected": true
+        }
+      },
+      {
+        "name": "offline_5_se3_body_pose",
+        "status": "PASS",
+        "detail": "dz_crouch_shift=+0.020000 m (zero double-counting), 6-DOF max_err=0.000e+00 m",
+        "data": {
+          "dz_crouch_shift_m": 0.01999999999999999,
+          "max_6dof_err_m": 0.0
+        }
+      },
+      {
+        "name": "offline_6_four_bar_linkage",
+        "status": "PASS",
+        "detail": "500-pt RT=2.00e-15 rad, gamma=[36.06, 143.58] deg, J_act FD=6.02e-10, |S_HFE|=0.785 N*m, |S_KFE|=0.763 N*m",
+        "data": {
+          "roundtrip_max_err_rad": 1.9984014443252818e-15,
+          "gamma_min_deg": 36.06,
+          "gamma_max_deg": 143.582,
+          "j_act_fd_err": 6.015494768973895e-10,
+          "static_stand_tau_joint_nm": [
+            -0.4081,
+            -0.0,
+            0.69562
+          ],
+          "static_stand_tau_srv_nm": [
+            -0.4081,
+            -0.78463,
+            -0.76283
+          ],
+          "static_stand_ideal_1to1_nm": {
+            "s_hfe": 0.6956,
+            "s_kfe": 0.7729
+          }
+        }
+      }
+    ],
+    "plot_path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/docs/validation/phase6_ik_workspace.png",
+    "details": {
+      "plot_path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/docs/validation/phase6_ik_workspace.png",
+      "plot_meta": {
+        "clamp_arrows": [
+          {
+            "label": "Over-ext (down)",
+            "requested_mm": [
+              0.0,
+              -320.0
+            ],
+            "clamped_mm": [
+              61.56,
+              -251.68
+            ]
+          },
+          {
+            "label": "Over-ext (fwd)",
+            "requested_mm": [
+              260.0,
+              -220.0
+            ],
+            "clamped_mm": [
+              213.44,
+              -146.89
+            ]
+          },
+          {
+            "label": "Over-ext (rear)",
+            "requested_mm": [
+              -260.0,
+              -210.0
+            ],
+            "clamped_mm": [
+              -157.11,
+              -206.03
+            ]
+          },
+          {
+            "label": "Above hip",
+            "requested_mm": [
+              80.0,
+              55.0
+            ],
+            "clamped_mm": [
+              81.08,
+              -0.56
+            ]
+          },
+          {
+            "label": "Collapsed",
+            "requested_mm": [
+              0.0,
+              -4.0
+            ],
+            "clamped_mm": [
+              -16.87,
+              -79.31
+            ]
+          },
+          {
+            "label": "HFE fwd sat",
+            "requested_mm": [
+              250.0,
+              -50.0
+            ],
+            "clamped_mm": [
+              217.84,
+              -132.46
+            ]
+          },
+          {
+            "label": "KFE fold sat",
+            "requested_mm": [
+              -30.0,
+              -45.0
+            ],
+            "clamped_mm": [
+              -16.87,
+              -79.31
+            ]
+          }
+        ],
+        "exact_zero_count": 195
+      }
+    }
+  },
+  "part_2_live_gazebo_se3": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "stage_1_nominal",
+        "status": "PASS",
+        "detail": "1. Nominal Stand: z=0.2144 m (cmd 0.215, err -0.0006 m), roll=-0.00 deg (cmd +0.0, err -0.00), pitch=+0.08 deg (cmd +0.0, err +0.08)",
+        "data": {
+          "label": "1. Nominal Stand",
+          "cmd_z_m": 0.215,
+          "cmd_roll_deg": 0.0,
+          "cmd_pitch_deg": 0.0,
+          "measured_z_mean_m": 0.21443,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": -0.0,
+          "measured_pitch_deg": 0.077,
+          "err_z_m": -0.00057,
+          "err_roll_deg": -0.0,
+          "err_pitch_deg": 0.077,
+          "sample_count": 80
+        }
+      },
+      {
+        "name": "stage_2_crouch",
+        "status": "PASS",
+        "detail": "2. Crouch (-40 mm): z=0.1750 m (cmd 0.175, err -0.0000 m), roll=-0.00 deg (cmd +0.0, err -0.00), pitch=+0.00 deg (cmd +0.0, err +0.00)",
+        "data": {
+          "label": "2. Crouch (-40 mm)",
+          "cmd_z_m": 0.175,
+          "cmd_roll_deg": 0.0,
+          "cmd_pitch_deg": 0.0,
+          "measured_z_mean_m": 0.175,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": -0.0,
+          "measured_pitch_deg": 0.0,
+          "err_z_m": -0.0,
+          "err_roll_deg": -0.0,
+          "err_pitch_deg": 0.0,
+          "sample_count": 80
+        }
+      },
+      {
+        "name": "stage_3_pitch",
+        "status": "PASS",
+        "detail": "3. Pitch Tilt (+8 deg): z=0.2050 m (cmd 0.205, err -0.0000 m), roll=+0.00 deg (cmd +0.0, err +0.00), pitch=+8.00 deg (cmd +8.0, err -0.00)",
+        "data": {
+          "label": "3. Pitch Tilt (+8 deg)",
+          "cmd_z_m": 0.205,
+          "cmd_roll_deg": 0.0,
+          "cmd_pitch_deg": 8.0,
+          "measured_z_mean_m": 0.205,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": 0.0,
+          "measured_pitch_deg": 8.0,
+          "err_z_m": -0.0,
+          "err_roll_deg": 0.0,
+          "err_pitch_deg": -0.0,
+          "sample_count": 80
+        }
+      },
+      {
+        "name": "stage_4_roll",
+        "status": "PASS",
+        "detail": "4. Roll Tilt (-8 deg): z=0.2050 m (cmd 0.205, err -0.0000 m), roll=-8.00 deg (cmd -8.0, err +0.00), pitch=-0.00 deg (cmd +0.0, err -0.00)",
+        "data": {
+          "label": "4. Roll Tilt (-8 deg)",
+          "cmd_z_m": 0.205,
+          "cmd_roll_deg": -8.0,
+          "cmd_pitch_deg": 0.0,
+          "measured_z_mean_m": 0.205,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": -8.0,
+          "measured_pitch_deg": -0.0,
+          "err_z_m": -0.0,
+          "err_roll_deg": 0.0,
+          "err_pitch_deg": -0.0,
+          "sample_count": 80
+        }
+      },
+      {
+        "name": "stage_5_return",
+        "status": "PASS",
+        "detail": "5. Return Nominal: z=0.2150 m (cmd 0.215, err -0.0000 m), roll=-0.00 deg (cmd +0.0, err -0.00), pitch=-0.00 deg (cmd +0.0, err -0.00)",
+        "data": {
+          "label": "5. Return Nominal",
+          "cmd_z_m": 0.215,
+          "cmd_roll_deg": 0.0,
+          "cmd_pitch_deg": 0.0,
+          "measured_z_mean_m": 0.215,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": -0.0,
+          "measured_pitch_deg": -0.0,
+          "err_z_m": -0.0,
+          "err_roll_deg": -0.0,
+          "err_pitch_deg": -0.0,
+          "sample_count": 81
+        }
+      }
+    ],
+    "diagnostics": {
+      "gazebo_cmd": [
+        "ros2",
+        "launch",
+        "quadruped_bringup",
+        "gazebo.launch.py",
+        "world:=flat",
+        "headless:=true",
+        "hold_stand:=false"
+      ],
+      "ik_solver_cmd": [
+        "ros2",
+        "run",
+        "quadruped_kinematics",
+        "ik_solver_node",
+        "--ros-args",
+        "--params-file",
+        "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_bringup/config/dingo_x_params.yaml",
+        "-p",
+        "use_sim_time:=true"
+      ],
+      "stages": [
+        {
+          "label": "1. Nominal Stand",
+          "cmd_z_m": 0.215,
+          "cmd_roll_deg": 0.0,
+          "cmd_pitch_deg": 0.0,
+          "measured_z_mean_m": 0.21443,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": -0.0,
+          "measured_pitch_deg": 0.077,
+          "err_z_m": -0.00057,
+          "err_roll_deg": -0.0,
+          "err_pitch_deg": 0.077,
+          "sample_count": 80
+        },
+        {
+          "label": "2. Crouch (-40 mm)",
+          "cmd_z_m": 0.175,
+          "cmd_roll_deg": 0.0,
+          "cmd_pitch_deg": 0.0,
+          "measured_z_mean_m": 0.175,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": -0.0,
+          "measured_pitch_deg": 0.0,
+          "err_z_m": -0.0,
+          "err_roll_deg": -0.0,
+          "err_pitch_deg": 0.0,
+          "sample_count": 80
+        },
+        {
+          "label": "3. Pitch Tilt (+8 deg)",
+          "cmd_z_m": 0.205,
+          "cmd_roll_deg": 0.0,
+          "cmd_pitch_deg": 8.0,
+          "measured_z_mean_m": 0.205,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": 0.0,
+          "measured_pitch_deg": 8.0,
+          "err_z_m": -0.0,
+          "err_roll_deg": 0.0,
+          "err_pitch_deg": -0.0,
+          "sample_count": 80
+        },
+        {
+          "label": "4. Roll Tilt (-8 deg)",
+          "cmd_z_m": 0.205,
+          "cmd_roll_deg": -8.0,
+          "cmd_pitch_deg": 0.0,
+          "measured_z_mean_m": 0.205,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": -8.0,
+          "measured_pitch_deg": -0.0,
+          "err_z_m": -0.0,
+          "err_roll_deg": 0.0,
+          "err_pitch_deg": -0.0,
+          "sample_count": 80
+        },
+        {
+          "label": "5. Return Nominal",
+          "cmd_z_m": 0.215,
+          "cmd_roll_deg": 0.0,
+          "cmd_pitch_deg": 0.0,
+          "measured_z_mean_m": 0.215,
+          "measured_z_std_m": 0.0,
+          "measured_roll_deg": -0.0,
+          "measured_pitch_deg": -0.0,
+          "err_z_m": -0.0,
+          "err_roll_deg": -0.0,
+          "err_pitch_deg": -0.0,
+          "sample_count": 81
+        }
+      ],
+      "process_cleanup": {
+        "pgids": [
+          16670,
+          16668
+        ],
+        "sigterm_sent": true,
+        "sigkill_sent": false,
+        "lingering_pids_after_kill": []
+      }
+    }
+  }
+}

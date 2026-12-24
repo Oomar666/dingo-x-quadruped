@@ -1,0 +1,169 @@
+{
+  "timestamp_utc": "2026-12-23T23:40:37.463724+00:00",
+  "workspace": "/home/mar/ros2_portfolio/adaptive_quadruped_ws",
+  "overall_status": "PASS",
+  "thresholds_deg": {
+    "stage_1_static_stand_rmse": 0.5,
+    "stage_2_se3_tilt_rmse": 1.0,
+    "stage_3_dynamic_trot_rmse": 2.0
+  },
+  "checks": [
+    {
+      "name": "stage_1_static_stand",
+      "status": "PASS",
+      "detail": "Static Stand (2.0 s): body_rpy RMSE R=0.0117\u00b0 / P=0.0628\u00b0, imu_filtered RMSE R=0.0117\u00b0 / P=0.0628\u00b0 (lim < 0.5\u00b0), gated=0.25%",
+      "data": {
+        "body_rpy": {
+          "valid": true,
+          "sample_count": 200,
+          "raw_sample_count": 400,
+          "rmse_roll_deg": 0.0117,
+          "rmse_pitch_deg": 0.0628,
+          "max_abs_err_roll_deg": 0.0176,
+          "max_abs_err_pitch_deg": 0.1048,
+          "accel_gated_pct": 0.25,
+          "raw_accel_min_g": 0.9531,
+          "raw_accel_peak_g": 1.6196
+        },
+        "imu_filtered": {
+          "valid": true,
+          "sample_count": 200,
+          "raw_sample_count": 400,
+          "rmse_roll_deg": 0.0117,
+          "rmse_pitch_deg": 0.0628,
+          "max_abs_err_roll_deg": 0.0176,
+          "max_abs_err_pitch_deg": 0.1048,
+          "accel_gated_pct": 0.25,
+          "raw_accel_min_g": 0.9531,
+          "raw_accel_peak_g": 1.6196
+        },
+        "t_start_sim": 1.018,
+        "t_end_sim": 3.02
+      }
+    },
+    {
+      "name": "stage_2_se3_tilt",
+      "status": "PASS",
+      "detail": "SE(3) Tilt (+8\u00b0 P / -8\u00b0 R, 4.0 s): body_rpy RMSE R=0.0638\u00b0 / P=0.2136\u00b0, imu_filtered RMSE R=0.0637\u00b0 / P=0.2136\u00b0 (lim < 1.0\u00b0), gated=2.5%",
+      "data": {
+        "body_rpy": {
+          "valid": true,
+          "sample_count": 400,
+          "raw_sample_count": 801,
+          "rmse_roll_deg": 0.0638,
+          "rmse_pitch_deg": 0.2136,
+          "max_abs_err_roll_deg": 0.168,
+          "max_abs_err_pitch_deg": 0.45,
+          "accel_gated_pct": 2.5,
+          "raw_accel_min_g": 0.162,
+          "raw_accel_peak_g": 1.6546
+        },
+        "imu_filtered": {
+          "valid": true,
+          "sample_count": 400,
+          "raw_sample_count": 801,
+          "rmse_roll_deg": 0.0637,
+          "rmse_pitch_deg": 0.2136,
+          "max_abs_err_roll_deg": 0.168,
+          "max_abs_err_pitch_deg": 0.45,
+          "accel_gated_pct": 2.5,
+          "raw_accel_min_g": 0.162,
+          "raw_accel_peak_g": 1.6546
+        },
+        "t_start_sim": 3.02,
+        "t_end_sim": 7.022
+      }
+    },
+    {
+      "name": "stage_3_dynamic_trot",
+      "status": "PASS",
+      "detail": "Dynamic Trot (vx=+0.16 m/s, 4.0 s): body_rpy RMSE R=0.6465\u00b0 / P=0.3312\u00b0, imu_filtered RMSE R=0.6446\u00b0 / P=0.3271\u00b0 (lim < 2.0\u00b0), accel_gated=34.0% (peak 3.9688 g)",
+      "data": {
+        "body_rpy": {
+          "valid": true,
+          "sample_count": 400,
+          "raw_sample_count": 800,
+          "rmse_roll_deg": 0.6465,
+          "rmse_pitch_deg": 0.3312,
+          "max_abs_err_roll_deg": 1.3036,
+          "max_abs_err_pitch_deg": 0.827,
+          "accel_gated_pct": 34.0,
+          "raw_accel_min_g": 0.0148,
+          "raw_accel_peak_g": 3.9688
+        },
+        "imu_filtered": {
+          "valid": true,
+          "sample_count": 400,
+          "raw_sample_count": 800,
+          "rmse_roll_deg": 0.6446,
+          "rmse_pitch_deg": 0.3271,
+          "max_abs_err_roll_deg": 1.3098,
+          "max_abs_err_pitch_deg": 0.7987,
+          "accel_gated_pct": 34.0,
+          "raw_accel_min_g": 0.0148,
+          "raw_accel_peak_g": 3.9688
+        },
+        "t_start_sim": 7.624,
+        "t_end_sim": 11.624
+      }
+    }
+  ],
+  "diagnostics": {
+    "sim_launch_cmd": [
+      "ros2",
+      "launch",
+      "quadruped_bringup",
+      "sim.launch.py",
+      "world:=flat",
+      "headless:=true"
+    ],
+    "stage_windows": [
+      {
+        "stage_id": "stage_1_static_stand",
+        "short_label": "Stage 1: Static Stand (2.0 s)",
+        "t_start_sim": 1.018,
+        "t_end_sim": 3.02,
+        "rmse_limit_deg": 0.5,
+        "rmse_roll_deg": 0.0117,
+        "rmse_pitch_deg": 0.0628,
+        "accel_gated_pct": 0.25
+      },
+      {
+        "stage_id": "stage_2_se3_tilt",
+        "short_label": "Stage 2: SE(3) Tilt (+8\u00b0 P, -8\u00b0 R)",
+        "t_start_sim": 3.02,
+        "t_end_sim": 7.022,
+        "rmse_limit_deg": 1.0,
+        "rmse_roll_deg": 0.0638,
+        "rmse_pitch_deg": 0.2136,
+        "accel_gated_pct": 2.5
+      },
+      {
+        "stage_id": "stage_3_dynamic_trot",
+        "short_label": "Stage 3: Dynamic Trot (vx=+0.16 m/s, 4.0 s)",
+        "t_start_sim": 7.624,
+        "t_end_sim": 11.624,
+        "rmse_limit_deg": 2.0,
+        "rmse_roll_deg": 0.6465,
+        "rmse_pitch_deg": 0.3312,
+        "accel_gated_pct": 34.0
+      }
+    ],
+    "rx_counts": {
+      "/clock": 5811,
+      "/odom/ground_truth": 1162,
+      "/quadruped/body_rpy": 1162,
+      "/imu/data_filtered": 1162,
+      "/imu/data_raw": 2325
+    },
+    "plot_path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/docs/validation/phase8_imu_validation.png",
+    "process_cleanup": {
+      "pgids": [
+        22499
+      ],
+      "sigterm_sent": true,
+      "sigkill_sent": false,
+      "lingering_pids_after_kill": []
+    }
+  }
+}

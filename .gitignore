@@ -1,0 +1,19 @@
+# Large Git LFS CAD assemblies (fetch on demand via cad/fetch_full_step_cad.sh)
+cad/reference_dingo/full_cad/
+cad/full_step_cad/*.step
+*.STEP
+
+# ROS 2 colcon workspace artifacts
+build/
+install/
+log/
+
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Editor / IDE
+.vscode/

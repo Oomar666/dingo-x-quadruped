@@ -1,0 +1,476 @@
+{
+  "timestamp_utc": "2026-12-23T20:15:32.859887+00:00",
+  "workspace": "/home/mar/ros2_portfolio/adaptive_quadruped_ws",
+  "overall_status": "PASS",
+  "check_1_world_sdf_validation": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "sdf_check_flat",
+        "status": "PASS",
+        "detail": "/usr/bin/ign sdf -k exited 0 (2 models, dt=0.002 s)",
+        "data": {
+          "path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/flat.sdf",
+          "cmd": [
+            "/usr/bin/ign",
+            "sdf",
+            "-k",
+            "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/flat.sdf"
+          ],
+          "returncode": 0,
+          "metadata": {
+            "sdf_version": "1.8",
+            "world_name": "flat",
+            "physics_type": "dart",
+            "max_step_size_s": 0.002,
+            "real_time_factor_target": 1.0,
+            "model_count": 2,
+            "model_names": [
+              "ground_plane",
+              "distance_markers"
+            ],
+            "collision_count": 1,
+            "plugin_count": 6
+          },
+          "output": "Valid."
+        }
+      },
+      {
+        "name": "sdf_check_ramp",
+        "status": "PASS",
+        "detail": "/usr/bin/ign sdf -k exited 0 (2 models, dt=0.002 s)",
+        "data": {
+          "path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/ramp.sdf",
+          "cmd": [
+            "/usr/bin/ign",
+            "sdf",
+            "-k",
+            "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/ramp.sdf"
+          ],
+          "returncode": 0,
+          "metadata": {
+            "sdf_version": "1.8",
+            "world_name": "ramp",
+            "physics_type": "dart",
+            "max_step_size_s": 0.002,
+            "real_time_factor_target": 1.0,
+            "model_count": 2,
+            "model_names": [
+              "safety_floor",
+              "ramp_course"
+            ],
+            "collision_count": 4,
+            "plugin_count": 6
+          },
+          "output": "Valid."
+        }
+      },
+      {
+        "name": "sdf_check_uneven",
+        "status": "PASS",
+        "detail": "/usr/bin/ign sdf -k exited 0 (2 models, dt=0.002 s)",
+        "data": {
+          "path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/uneven.sdf",
+          "cmd": [
+            "/usr/bin/ign",
+            "sdf",
+            "-k",
+            "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/uneven.sdf"
+          ],
+          "returncode": 0,
+          "metadata": {
+            "sdf_version": "1.8",
+            "world_name": "uneven",
+            "physics_type": "dart",
+            "max_step_size_s": 0.002,
+            "real_time_factor_target": 1.0,
+            "model_count": 2,
+            "model_names": [
+              "ground_plane",
+              "uneven_cobble_field"
+            ],
+            "collision_count": 31,
+            "plugin_count": 6
+          },
+          "output": "Valid."
+        }
+      },
+      {
+        "name": "sdf_check_obstacles",
+        "status": "PASS",
+        "detail": "/usr/bin/ign sdf -k exited 0 (2 models, dt=0.002 s)",
+        "data": {
+          "path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/obstacles.sdf",
+          "cmd": [
+            "/usr/bin/ign",
+            "sdf",
+            "-k",
+            "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/obstacles.sdf"
+          ],
+          "returncode": 0,
+          "metadata": {
+            "sdf_version": "1.8",
+            "world_name": "obstacles",
+            "physics_type": "dart",
+            "max_step_size_s": 0.002,
+            "real_time_factor_target": 1.0,
+            "model_count": 2,
+            "model_names": [
+              "ground_plane",
+              "obstacle_course"
+            ],
+            "collision_count": 6,
+            "plugin_count": 6
+          },
+          "output": "Valid."
+        }
+      },
+      {
+        "name": "sdf_check_friction",
+        "status": "PASS",
+        "detail": "/usr/bin/ign sdf -k exited 0 (1 models, dt=0.002 s)",
+        "data": {
+          "path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/friction.sdf",
+          "cmd": [
+            "/usr/bin/ign",
+            "sdf",
+            "-k",
+            "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/friction.sdf"
+          ],
+          "returncode": 0,
+          "metadata": {
+            "sdf_version": "1.8",
+            "world_name": "friction",
+            "physics_type": "dart",
+            "max_step_size_s": 0.002,
+            "real_time_factor_target": 1.0,
+            "model_count": 1,
+            "model_names": [
+              "friction_zones"
+            ],
+            "collision_count": 3,
+            "plugin_count": 6
+          },
+          "output": "Valid."
+        }
+      },
+      {
+        "name": "sdf_check_cross_slope",
+        "status": "PASS",
+        "detail": "/usr/bin/ign sdf -k exited 0 (2 models, dt=0.002 s)",
+        "data": {
+          "path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/cross_slope.sdf",
+          "cmd": [
+            "/usr/bin/ign",
+            "sdf",
+            "-k",
+            "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_gazebo/worlds/cross_slope.sdf"
+          ],
+          "returncode": 0,
+          "metadata": {
+            "sdf_version": "1.8",
+            "world_name": "cross_slope",
+            "physics_type": "dart",
+            "max_step_size_s": 0.002,
+            "real_time_factor_target": 1.0,
+            "model_count": 2,
+            "model_names": [
+              "safety_floor",
+              "cross_slope_course"
+            ],
+            "collision_count": 8,
+            "plugin_count": 6
+          },
+          "output": "Valid."
+        }
+      }
+    ]
+  },
+  "check_2_live_gazebo_physics": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "gazebo_launch_and_topic_discovery",
+        "status": "PASS",
+        "detail": "All 9 required topics (including stand_hold /position_controller/commands) arrived in 4.83 s wall time (t0_sim=1.522 s)",
+        "data": {
+          "wait_wall_s": 4.827,
+          "t0_sim_s": 1.522
+        }
+      },
+      {
+        "name": "assert_1_joint_tracking",
+        "status": "PASS",
+        "detail": "All 12 canonical joints present; worst joint MAE = 0.00000 rad (< 0.08 rad, 666 msgs)",
+        "data": {
+          "settled_msg_count": 666,
+          "worst_joint_mae_rad": 0.0,
+          "threshold_mae_rad": 0.08,
+          "per_joint": {
+            "fl_haa_joint": {
+              "q_nom_rad": 0.0,
+              "q_mean_rad": 0.0,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "fl_hfe_joint": {
+              "q_nom_rad": 0.7503,
+              "q_mean_rad": 0.7503,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "fl_kfe_joint": {
+              "q_nom_rad": -1.447,
+              "q_mean_rad": -1.447,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "fr_haa_joint": {
+              "q_nom_rad": 0.0,
+              "q_mean_rad": -0.0,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "fr_hfe_joint": {
+              "q_nom_rad": 0.7503,
+              "q_mean_rad": 0.7503,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "fr_kfe_joint": {
+              "q_nom_rad": -1.447,
+              "q_mean_rad": -1.447,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "rl_haa_joint": {
+              "q_nom_rad": 0.0,
+              "q_mean_rad": 0.0,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "rl_hfe_joint": {
+              "q_nom_rad": 0.7503,
+              "q_mean_rad": 0.7503,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "rl_kfe_joint": {
+              "q_nom_rad": -1.447,
+              "q_mean_rad": -1.447,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "rr_haa_joint": {
+              "q_nom_rad": 0.0,
+              "q_mean_rad": -0.0,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "rr_hfe_joint": {
+              "q_nom_rad": 0.7503,
+              "q_mean_rad": 0.7503,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            },
+            "rr_kfe_joint": {
+              "q_nom_rad": -1.447,
+              "q_mean_rad": -1.447,
+              "q_std_rad": 0.0,
+              "mae_rad": 0.0,
+              "max_abs_err_rad": 0.0,
+              "sample_count": 666
+            }
+          }
+        }
+      },
+      {
+        "name": "assert_2_four_foot_contacts",
+        "status": "PASS",
+        "detail": "All 4 feet active in settled window: fl=100.0%, fr=100.0%, rl=100.0%, rr=100.0%",
+        "data": {
+          "threshold_ratio": 0.85,
+          "freshness_window_s": 0.15,
+          "per_foot": {
+            "fl": {
+              "contact_ratio": 1.0,
+              "raw_settled_msg_count": 1991,
+              "raw_active_msg_ratio": 1.0,
+              "rate_sim_hz": 497.75
+            },
+            "fr": {
+              "contact_ratio": 1.0,
+              "raw_settled_msg_count": 1991,
+              "raw_active_msg_ratio": 1.0,
+              "rate_sim_hz": 497.75
+            },
+            "rl": {
+              "contact_ratio": 1.0,
+              "raw_settled_msg_count": 1991,
+              "raw_active_msg_ratio": 1.0,
+              "rate_sim_hz": 497.75
+            },
+            "rr": {
+              "contact_ratio": 1.0,
+              "raw_settled_msg_count": 1991,
+              "raw_active_msg_ratio": 1.0,
+              "rate_sim_hz": 497.75
+            }
+          }
+        }
+      },
+      {
+        "name": "assert_3_torso_height",
+        "status": "PASS",
+        "detail": "z_mean=0.21501 m (in [0.195, 0.23]), z_std=0.00000 m (< 0.005), xy_drift=0.0000 m",
+        "data": {
+          "z_mean_m": 0.215009,
+          "z_std_m": 0.0,
+          "z_min_m": 0.215009,
+          "z_max_m": 0.215009,
+          "xy_drift_m": 0.0,
+          "settled_msg_count": 400,
+          "bounds_m": [
+            0.195,
+            0.23
+          ],
+          "std_limit_m": 0.005
+        }
+      },
+      {
+        "name": "assert_4_torso_attitude",
+        "status": "PASS",
+        "detail": "max|roll|=0.000 deg (0.00000 rad), max|pitch|=0.000 deg (0.00000 rad) [limit < 3.0 deg / 0.052 rad]",
+        "data": {
+          "mean_roll_rad": 0.0,
+          "mean_roll_deg": 0.0,
+          "max_abs_roll_rad": 0.0,
+          "max_abs_roll_deg": 0.0,
+          "std_roll_rad": 0.0,
+          "mean_pitch_rad": -1e-06,
+          "mean_pitch_deg": -0.0001,
+          "max_abs_pitch_rad": 1e-06,
+          "max_abs_pitch_deg": 0.0001,
+          "std_pitch_rad": 0.0,
+          "yaw_drift_deg": 0.0,
+          "limit_rad": 0.052
+        }
+      },
+      {
+        "name": "assert_5_imu_gravity_and_rate",
+        "status": "PASS",
+        "detail": "mean(a)=[-0.006, -0.004, +9.803] m/s^2, rate=200.0 Hz (>= 100 Hz)",
+        "data": {
+          "mean_accel_mps2": [
+            -0.00595,
+            -0.00429,
+            9.80292
+          ],
+          "std_accel_mps2": [
+            0.01478,
+            0.01565,
+            0.01479
+          ],
+          "mean_gyro_rads": [
+            0.000309,
+            7.8e-05,
+            -0.000128
+          ],
+          "std_gyro_rads": [
+            0.001468,
+            0.001547,
+            0.001545
+          ],
+          "rate_sim_hz": 200.0,
+          "settled_msg_count": 800
+        }
+      },
+      {
+        "name": "metrics_6_rtf_and_topic_rates",
+        "status": "PASS",
+        "detail": "RTF=0.992x (settled=0.990x), rates(sim Hz): clock=499.25, joint_states=166.5, imu=200.0, odom=100.0",
+        "data": {
+          "rtf_total": 0.9917,
+          "rtf_settled": 0.9896,
+          "recorded_sim_s": 5.0,
+          "recorded_wall_s": 5.0419,
+          "topic_rates_sim_hz": {
+            "/clock": 499.25,
+            "/joint_states": 166.5,
+            "/imu/data_raw": 200.0,
+            "/odom/ground_truth": 100.0,
+            "/quadruped/gz_contacts/fl": 497.75,
+            "/quadruped/gz_contacts/fr": 497.75,
+            "/quadruped/gz_contacts/rl": 497.75,
+            "/quadruped/gz_contacts/rr": 497.75
+          }
+        }
+      }
+    ],
+    "diagnostics": {
+      "launch_cmd": [
+        "ros2",
+        "launch",
+        "quadruped_bringup",
+        "gazebo.launch.py",
+        "world:=flat",
+        "headless:=true",
+        "hold_stand:=true"
+      ],
+      "session_tag": "phase5_57790_59ba2011",
+      "launch_pid": 58180,
+      "launch_pgid": 58180,
+      "startup_wait_wall_s": 4.827,
+      "rx_counts_at_startup": {
+        "/clock": 760,
+        "/joint_states": 196,
+        "/imu/data_raw": 305,
+        "/odom/ground_truth": 152,
+        "/position_controller/commands": 1,
+        "/quadruped/gz_contacts/fl": 741,
+        "/quadruped/gz_contacts/fr": 741,
+        "/quadruped/gz_contacts/rl": 741,
+        "/quadruped/gz_contacts/rr": 741
+      },
+      "recording": {
+        "t0_sim_s": 1.522,
+        "t_settle_start_s": 2.522,
+        "t_end_sim_s": 6.522,
+        "recorded_sim_s": 5.0,
+        "recorded_wall_s": 5.0419,
+        "rtf_total": 0.9917,
+        "rtf_settled": 0.9896,
+        "launch_exited_early": false
+      },
+      "plot_path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/docs/validation/phase5_standing_check.png",
+      "process_cleanup": {
+        "pgid": 58180,
+        "sigterm_sent": true,
+        "sigkill_sent": false,
+        "lingering_pids_after_kill": []
+      }
+    }
+  }
+}

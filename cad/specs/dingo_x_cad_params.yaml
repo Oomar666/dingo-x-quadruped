@@ -1,0 +1,297 @@
+# =============================================================================
+# Dingo-X 12-DOF Quadruped — Single-Source-of-Truth CAD, URDF & Kinematics Spec
+# =============================================================================
+# Generated and verified across Phase 2 (actuator_sizing.py) and Phase 3
+# (four_bar_linkage_analysis.py). All downstream Phases 4 (URDF/Xacro),
+# 5 (Gazebo), 6 (quadruped_kinematics), and 10 (Feetech STS3250 HAL) MUST read
+# geometry, inertias, ROM limits, actuator specs, and 4-bar parameters from
+# this file to guarantee zero sign-inversion or parameter drift.
+# =============================================================================
+
+metadata:
+  robot_name: "dingo_x"
+  dof: 12
+  foundation: "Adapted from MIT-licensed DingoQuadruped / DingoCAD (Yerbert)"
+  coordinate_convention: "REP-103 (+X forward, +Y left, +Z up)"
+  leg_configuration: "all_trailing_knee"   # '<<' (x_knee < 0 at nominal stand)
+  zero_pose_convention: "Legs hang straight down along -Z; R_y(+q)*[0,0,-L]^T = [-L*sin(q), 0, -L*cos(q)]^T"
+  spec_version: "3.0.0"
+
+# -----------------------------------------------------------------------------
+# 1. Core Kinematic Geometry (meters, SI)
+# -----------------------------------------------------------------------------
+geometry:
+  L_body_x: 0.2233       # Front-to-rear HAA pivot spacing (±0.11165 m)
+  W_body_y: 0.1220       # Left-to-right HAA pivot spacing (±0.06100 m)
+  L1_hip: 0.0520         # Lateral hip offset (HAA axis to sagittal leg centerline)
+  L2_thigh: 0.1300       # Upper leg length (HFE axis -> KFE axis)
+  L3_shin: 0.1381        # Lower leg length (KFE axis -> foot sphere center)
+  r_foot: 0.0140         # Hemispherical compliant TPU/rubber foot radius
+  H_nom: 0.2150          # Nominal standing hip height above ground
+  H_crouch: 0.1450       # Deep crouch recovery height above ground
+  chassis_outer_dims_m: [0.2800, 0.1300, 0.0680]  # [lx, ly, lz] ABS/PETG shell
+
+  hip_mounts_base_frame:
+    fl: { x: +0.11165, y: +0.06100, z: 0.0, side: +1 }
+    fr: { x: +0.11165, y: -0.06100, z: 0.0, side: -1 }
+    rl: { x: -0.11165, y: +0.06100, z: 0.0, side: +1 }
+    rr: { x: -0.11165, y: -0.06100, z: 0.0, side: -1 }
+
+# -----------------------------------------------------------------------------
+# 2. Locked Joint Axes, Range of Motion (ROM), Nominal Pose & Dynamics Limits
+# -----------------------------------------------------------------------------
+joints:
+  haa:
+    axis_base_frame: [1.0, 0.0, 0.0]   # +X roll
+    lower_rad: -0.6100                 # -34.95 deg
+    upper_rad: +0.6100                 # +34.95 deg
+    nominal_rad: 0.0000
+    effort_limit_nm: 3.68              # STS3250 usable peak (< 2 s)
+    continuous_torque_nm: 1.57         # STS3250 rated continuous thermal limit
+    velocity_limit_rads: 7.87          # STS3250 no-load @ 12 V
+    damping_nms_rad: 0.08
+    friction_nm: 0.05
+    drive_type: "direct_servo_with_6705_2rs_bearing"
+
+  hfe:
+    axis_base_frame: [0.0, 1.0, 0.0]   # +Y pitch
+    lower_rad: -0.7000                 # -40.11 deg
+    upper_rad: +1.5708                 # +90.00 deg
+    nominal_rad: +0.750316             # +42.99 deg (trailing knee x_knee = -88.6 mm)
+    effort_limit_nm: 3.68
+    continuous_torque_nm: 1.57
+    velocity_limit_rads: 7.87
+    damping_nms_rad: 0.08
+    friction_nm: 0.05
+    drive_type: "direct_servo_with_684zz_and_f4_10m_thrust_bearings"
+
+  kfe:
+    axis_base_frame: [0.0, 1.0, 0.0]   # +Y pitch
+    lower_rad: -2.5308                 # -145.00 deg
+    upper_rad: -0.5200                 # -29.79 deg
+    nominal_rad: -1.447027             # -82.91 deg
+    effort_limit_nm: 3.68
+    continuous_torque_nm: 1.57
+    velocity_limit_rads: 7.87
+    damping_nms_rad: 0.08
+    friction_nm: 0.05
+    drive_type: "hip_mounted_servo_28_32_spur_gear_coaxial_4bar_pushrod"
+
+# -----------------------------------------------------------------------------
+# 3. Physically Grounded Mass Budget & Discrete-Corner Inertia Tensors (kg, m, kg*m^2)
+#    All inertia tensors pass symmetry, positive-definiteness & triangle inequality.
+# -----------------------------------------------------------------------------
+inertials:
+  design_gross_mass_kg: 3.200
+  nominal_total_mass_kg: 2.930
+  gross_with_payload_total_mass_kg: 3.180
+
+  base_link_nominal:
+    mass_kg: 1.390000
+    com_m: [0.000353, 0.000000, -0.001806]
+    inertia_kg_m2:
+      ixx: 0.00207970
+      iyy: 0.00883262
+      izz: 0.01003889
+      ixy: 0.00000000
+      ixz: -0.00000774
+      iyz: 0.00000000
+    discrete_corner_haa_masses:
+      count: 4
+      mass_each_kg: 0.090     # STS3250 (74.5 g) + 6705-2RS bearing & mount (15.5 g)
+      positions_m:
+        - [+0.11165, +0.0450, -0.0080]
+        - [+0.11165, -0.0450, -0.0080]
+        - [-0.11165, +0.0450, -0.0080]
+        - [-0.11165, -0.0450, -0.0080]
+
+  base_link_gross_with_payload:
+    mass_kg: 1.640000         # Adds +0.250 kg RGB-D / 2D LiDAR top payload at (+5, 0, +52) mm
+    com_m: [0.001061, 0.000000, +0.006396]
+    inertia_kg_m2:
+      ixx: 0.00280147
+      iyy: 0.00965271
+      izz: 0.01028722
+      ixy: 0.00000000
+      ixz: -0.00006073
+      iyz: 0.00000000
+
+  # Open-chain URDF keeps BOTH HFE & KFE STS3250 masses (0.149 kg) inside hip_link!
+  hip_link:
+    mass_kg: 0.220000         # 2x STS3250 (0.149) + ABS hub/bearings/28:32 gears (0.071)
+    com_m: [0.000000, 0.026000, 0.000000]  # Left leg (+Y); mirror Y -> -Y for Right legs
+    inertia_kg_m2:
+      ixx: 0.00010129
+      iyy: 0.00013567
+      izz: 0.00014529
+      ixy: 0.0
+      ixz: 0.0
+      iyz: 0.0
+
+  thigh_link:
+    mass_kg: 0.075000         # ABS/PETG upper leg + sleeved M3 pushrod assembly
+    com_m: [0.000000, 0.000000, -0.065000]  # Mid-thigh (-L2/2)
+    inertia_kg_m2:
+      ixx: 0.00010922
+      iyy: 0.00011053
+      izz: 0.00000850
+      ixy: 0.0
+      ixz: 0.0
+      iyz: 0.0
+
+  shin_link:
+    mass_kg: 0.065000         # ABS/PETG lower leg + bellcrank + contact-sensor channel
+    com_m: [0.000000, 0.000000, -0.069050]  # Mid-shin (-L3/2)
+    inertia_kg_m2:
+      ixx: 0.00010547
+      iyy: 0.00010593
+      izz: 0.00000479
+      ixy: 0.0
+      ixz: 0.0
+      iyz: 0.0
+
+  foot_link:
+    mass_kg: 0.025000         # 14 mm radius compliant TPU/rubber hemisphere + micro-switch/FSR
+    com_m: [0.000000, 0.000000, 0.000000]
+    inertia_kg_m2:
+      ixx: 0.00000196
+      iyy: 0.00000196
+      izz: 0.00000196
+      ixy: 0.0
+      ixz: 0.0
+      iyz: 0.0
+
+# -----------------------------------------------------------------------------
+# 4. Selected Actuator — Feetech STS3250 (ST-3250-C001, 12 V Coreless Bus Servo)
+# -----------------------------------------------------------------------------
+actuator:
+  model: "Feetech STS3250 (ST-3250-C001)"
+  count: 12
+  nominal_voltage_v: 12.0
+  stall_torque_nm: 4.90
+  peak_usable_torque_nm: 3.68
+  continuous_torque_nm: 1.57
+  no_load_speed_rads: 7.87
+  stall_current_a: 4.2
+  rated_load_current_a: 1.3
+  mass_g: 74.5
+  gear_ratio_internal: 345
+  spline_spec: "25T metal output spline"
+  encoder_bits: 12            # 4096 counts / 360 deg magnetic absolute encoder
+  bus_protocol: "Dual 1 Mbps half-duplex TTL UART (Left-6 / Right-6), SYNC_WRITE 0x83 + SYNC_READ 0x82"
+  control_loop_target_hz: 250.0
+  body_dims_m:
+    length: 0.04522           # 45.22 mm
+    width: 0.02472            # 24.72 mm
+    depth_along_shaft: 0.03500  # 35.00 mm
+    spline_from_front_face: 0.01120
+    spline_from_rear_face: 0.03402
+
+# -----------------------------------------------------------------------------
+# 5. Exact Planar 4-Bar KFE Pushrod Linkage & Coaxial Gear Transfer (Phase 3)
+# -----------------------------------------------------------------------------
+four_bar_linkage:
+  architecture: "side_by_side_non_colliding_servos_plus_28_32_coaxial_gear_plus_coaxial_4bar"
+  mechanical_efficiency: 0.90
+
+  # Servo pivot layout in hip_link sagittal X-Z plane (origin O = HFE axis)
+  hip_servo_layout:
+    hfe_spline_xz_m: [0.0000, 0.0000]
+    kfe_spline_xz_m: [-0.0240, +0.0180]     # Behind (-X) & above (+Z) HFE
+    servo_center_distance_m: 0.030000       # Exact 3-4-5 Pythagorean triple
+    servo_width_axis_angle_deg: 143.1301    # atan2(+18, -24); bodies tilted parallel to nominal thigh
+    sat_body_clearance_m: 0.005280          # 5.28 mm solid ABS/PETG dividing rib (zero collision)
+    lateral_y_stack_m:                      # Measured outboard from HAA 6705-2RS bearing plane Y=0
+      hip_hub_wall_end: 0.0060
+      servo_bodies_end: 0.0410              # 35.0 mm depth inside [6.0, 41.0] mm
+      gear_and_pushrod_plane: 0.0440        # Clears servo housings & thigh cleanly
+      sagittal_leg_centerline: 0.0520       # Matches L1_hip = 52.0 mm
+
+  # Coaxial spur-gear transfer stage (C45 steel, MOD-1.0, exact C = 30.000 mm)
+  coaxial_gear_transfer:
+    module_m: 0.0010
+    z_pinion_kfe_servo: 28                  # Pitch dia = 28.0 mm
+    z_gear_coaxial_crank: 32                # Pitch dia = 32.0 mm
+    center_distance_m: 0.030000
+    face_width_m: 0.0060
+    gear_ratio_srv_over_crank: 1.142857     # 32 / 28
+    rotation_sign: -1.0                     # External spur gear inversion: theta_srv3 = -i_gear * theta_crank
+    material: "C45 hardened steel (Sy = 430 MPa)"
+    lewis_bending_stress_peak_mpa: 87.1
+    lewis_bending_sf_peak: 4.94
+
+  # Closed-form planar 4-bar linkage parameters (loop O-K-B-A coaxial with HFE O)
+  linkage_dims:
+    r_crank_m: 0.0440                       # 44.0 mm coaxial aluminum crank arm (on 6804-2RS bearing)
+    r_bellcrank_m: 0.0380                   # 38.0 mm shin bellcrank lever arm
+    L_rod_m: 0.1380                         # 138.0 mm pushrod pin-to-pin center distance
+    phi_bell_deg: +174.0                    # Bellcrank angular offset from shin centerline (-Z at q=0)
+    phi_bell_rad: +3.036873
+    assembly_branch: +1                     # Open (non-crossed) 4-bar branch
+
+  # Nominal standing pose exact pivot coordinates in hip_link sagittal X-Z plane (m)
+  nominal_stand_pivots_hip_xz_m:
+    O_hfe_and_crank: [0.000000, 0.000000]
+    S_kfe_servo: [-0.024000, +0.018000]
+    K_kfe_knee: [-0.088643, -0.095092]
+    A_crank_pin: [-0.025677, +0.035731]
+    B_bellcrank_pin: [-0.115940, -0.068656]
+    theta_rel_rad: 1.768157                 # 101.31 deg
+    theta_crank_rad: 2.518473               # 144.30 deg
+    theta_srv3_rad: -2.878255               # -164.91 deg
+
+  # Verified kinematic performance across 101 x 101 full locked (HFE, KFE) ROM
+  verified_performance:
+    inverse_roundtrip_max_error_rad: 1.998e-15
+    transmission_angle_gamma_min_deg: 36.02
+    transmission_angle_gamma_max_deg: 143.58
+    transmission_angle_nominal_deg: 93.23
+    transmission_angle_impact_deg: 96.59
+    crank_angle_gamma_a_min_deg: 28.72
+    crank_angle_gamma_a_max_deg: 119.64
+    ma_4bar_range: [0.5843, 1.0669]
+    ma_total_range: [0.6678, 1.2194]
+    ma_total_nominal: 1.0132                # +1.32% vs ideal 1:1 parallelogram
+    ma_total_impact: 1.0222
+    kfe_servo_total_span_deg: 261.34        # Fits strictly inside 360 deg encoder
+    kfe_servo_peak_torque_impact_nm: 2.574  # SF_peak = 1.43 >= 1.35 (vs 2.631 ideal 1:1)
+    min_pushrod_clearance_hfe_shaft_m: 0.02114
+    min_pushrod_clearance_kfe_shaft_m: 0.02235
+
+  # Upgraded pushrod structural specification (bare M3 failed Euler buckling SF < 3.0!)
+  pushrod_structural_spec:
+    selected_spec: "M3 A2-70 stainless threaded rod inside 5.0 mm OD x 3.0 mm ID 6061-T6 aluminum compression sleeve"
+    rod_ends: "2x M3 ball-joint rod ends (SI3T/K female or SA3T/K male, bronze-lined) + M3 jam nuts"
+    pin_to_pin_length_m: 0.1380
+    effective_buckling_length_k: 1.0        # Conservative pinned-pinned
+    core_rod_material: "304 / A2-70 Stainless Steel (E = 193 GPa, Sy = 450 MPa)"
+    core_rod_minor_dia_m: 0.00239
+    sleeve_material: "6061-T6 Aluminum Tube (E = 68.9 GPa, OD = 5.0 mm, ID = 3.0 mm, L = 108 mm)"
+    optional_cf_sleeve: "5.0 mm OD x 3.0 mm ID pultruded carbon fiber tube (E = 120 GPa, P_cr = 1660.7 N)"
+    peak_serial_kfe_torque_nm: 2.368
+    axial_force_impact_n: 62.73
+    axial_force_worst_rom_n: 105.97
+    bare_m3_p_cr_n: 160.2                   # SF_ROM = 1.51, SF_imp = 2.55 -> REJECTED (< 3.0)
+    selected_tube_only_p_cr_n: 953.5        # Conservative tube-only: SF_ROM = 9.00, SF_imp = 15.20
+    selected_composite_p_cr_n: 1113.7       # Composite EI: SF_ROM = 10.51, SF_imp = 17.75
+    m3_stub_yield_sf_worst_rom: 19.1
+    rod_and_sleeve_mass_g: 8.09             # Adds only +3.66 g/leg vs bare M3
+
+# -----------------------------------------------------------------------------
+# 6. Bearings, Electrical Power & Structural Manufacturing Standards
+# -----------------------------------------------------------------------------
+hardware_standards:
+  bearings_per_leg:
+    haa_main: "1x 6705-2RS (25 x 32 x 4 mm) hollow bore for cable pass-through"
+    hfe_coaxial_crank: "1x 6804-2RS (20 x 32 x 7 mm) + 1x F4-10M thrust bearing"
+    kfe_and_idler: "2x 684ZZ (4 x 9 x 4 mm) radial bearings"
+  structural_filament: "ABS or PETG (>= 40% gyroid infill, 4 perimeters; NO PLA on motor mounts)"
+  power_bus:
+    battery: "4S 2200 mAh LiPo (centered belly tray at X = 0.0 mm)"
+    regulators: "Dual 15 A synchronous 12 V buck converters (Left-6 / Right-6 split)"
+    surge_protection: "2200 uF low-ESR bulk caps + 15 V TVS diodes per 12 V rail"
+  target_trot_envelope:
+    frequency_hz: [1.4, 1.8]
+    duty_factor: 0.50
+    max_stride_m: 0.110
+    step_clearance_m: 0.038

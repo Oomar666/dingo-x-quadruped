@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    Dingo-X Single-Source-of-Truth URDF/Xacro Properties
+    Locked verbatim to:
+      - docs/ARCHITECTURE_CONTRACT.md
+      - cad/specs/dingo_x_cad_params.yaml
+    Coordinate convention: REP-103 (+X forward, +Y left, +Z up)
+  -->
+
+  <!-- =================================================================== -->
+  <!-- 1. Core Kinematic Geometry (meters)                                 -->
+  <!-- =================================================================== -->
+  <xacro:property name="l_body_x" value="0.2233"/>
+  <xacro:property name="half_l_body_x" value="0.11165"/>
+  <xacro:property name="w_body_y" value="0.1220"/>
+  <xacro:property name="half_w_body_y" value="0.0610"/>
+
+  <xacro:property name="l1_hip" value="0.0520"/>
+  <xacro:property name="l2_thigh" value="0.1300"/>
+  <xacro:property name="l3_shin" value="0.1381"/>
+  <xacro:property name="r_foot" value="0.0140"/>
+
+  <xacro:property name="h_nom" value="0.2150"/>
+  <xacro:property name="h_crouch" value="0.1450"/>
+
+  <!-- IMU mounting offset in base_link frame (top rigid electronics plate) -->
+  <xacro:property name="imu_x" value="0.0"/>
+  <xacro:property name="imu_y" value="0.0"/>
+  <xacro:property name="imu_z" value="0.024"/>
+
+  <!-- =================================================================== -->
+  <!-- 2. Locked Joint ROM Limits & Nominal Standing Pose (rad)            -->
+  <!-- =================================================================== -->
+  <xacro:property name="haa_lower" value="-0.61"/>
+  <xacro:property name="haa_upper" value="0.61"/>
+  <xacro:property name="haa_nom" value="0.0"/>
+
+  <xacro:property name="hfe_lower" value="-0.70"/>
+  <xacro:property name="hfe_upper" value="1.57"/>
+  <xacro:property name="hfe_nom" value="0.7503"/>
+
+  <xacro:property name="kfe_lower" value="-2.53"/>
+  <xacro:property name="kfe_upper" value="-0.52"/>
+  <xacro:property name="kfe_nom" value="-1.4470"/>
+
+  <!-- =================================================================== -->
+  <!-- 3. Feetech STS3250 (12 V) Actuator Limits & Joint Dynamics          -->
+  <!-- =================================================================== -->
+  <xacro:property name="servo_effort_limit" value="3.68"/>
+  <xacro:property name="servo_velocity_limit" value="7.87"/>
+  <xacro:property name="servo_damping" value="0.08"/>
+  <xacro:property name="servo_friction" value="0.05"/>
+
+  <!-- =================================================================== -->
+  <!-- 4. Locked Discrete-Corner Rigid-Body Mass & Inertia Tensors         -->
+  <!--    Nominal total: 2.930 kg | Gross (+0.25 kg payload): 3.180 kg     -->
+  <!-- =================================================================== -->
+  <!-- base_link (Nominal, enable_payload:=false) -->
+  <xacro:property name="base_mass_nom" value="1.390000"/>
+  <xacro:property name="base_com_x_nom" value="0.000353"/>
+  <xacro:property name="base_com_y_nom" value="0.0"/>
+  <xacro:property name="base_com_z_nom" value="-0.001806"/>
+  <xacro:property name="base_ixx_nom" value="0.00207970"/>
+  <xacro:property name="base_iyy_nom" value="0.00883262"/>
+  <xacro:property name="base_izz_nom" value="0.01003889"/>
+  <xacro:property name="base_ixy_nom" value="0.0"/>
+  <xacro:property name="base_ixz_nom" value="-0.00000774"/>
+  <xacro:property name="base_iyz_nom" value="0.0"/>
+
+  <!-- base_link (Gross with +0.250 kg top payload, enable_payload:=true) -->
+  <xacro:property name="base_mass_gross" value="1.640000"/>
+  <xacro:property name="base_com_x_gross" value="0.001061"/>
+  <xacro:property name="base_com_y_gross" value="0.0"/>
+  <xacro:property name="base_com_z_gross" value="0.006396"/>
+  <xacro:property name="base_ixx_gross" value="0.00280147"/>
+  <xacro:property name="base_iyy_gross" value="0.00965271"/>
+  <xacro:property name="base_izz_gross" value="0.01028722"/>
+  <xacro:property name="base_ixy_gross" value="0.0"/>
+  <xacro:property name="base_ixz_gross" value="-0.00006073"/>
+  <xacro:property name="base_iyz_gross" value="0.0"/>
+
+  <!-- imu_link (negligible mass for preserved fixed joint stability in DART) -->
+  <xacro:property name="imu_mass" value="0.0001"/>
+  <xacro:property name="imu_inertia" value="1.0e-8"/>
+
+  <!-- <leg>_hip_link (houses both HFE & KFE STS3250 actuators: 0.149 kg) -->
+  <xacro:property name="hip_mass" value="0.220000"/>
+  <xacro:property name="hip_com_y" value="0.026000"/>
+  <xacro:property name="hip_ixx" value="0.00010129"/>
+  <xacro:property name="hip_iyy" value="0.00013567"/>
+  <xacro:property name="hip_izz" value="0.00014529"/>
+
+  <!-- <leg>_thigh_link (mid-thigh CoM at -L2/2 = -0.0650 m) -->
+  <xacro:property name="thigh_mass" value="0.075000"/>
+  <xacro:property name="thigh_com_z" value="-0.065000"/>
+  <xacro:property name="thigh_ixx" value="0.00010922"/>
+  <xacro:property name="thigh_iyy" value="0.00011053"/>
+  <xacro:property name="thigh_izz" value="0.00000850"/>
+
+  <!-- <leg>_shin_link (mid-shin CoM at -L3/2 = -0.06905 m) -->
+  <xacro:property name="shin_mass" value="0.065000"/>
+  <xacro:property name="shin_com_z" value="-0.069050"/>
+  <xacro:property name="shin_ixx" value="0.00010547"/>
+  <xacro:property name="shin_iyy" value="0.00010593"/>
+  <xacro:property name="shin_izz" value="0.00000479"/>
+
+  <!-- <leg>_foot_link (14 mm radius compliant hemispherical TPU foot) -->
+  <xacro:property name="foot_mass" value="0.025000"/>
+  <xacro:property name="foot_inertia" value="0.00000196"/>
+
+  <!-- =================================================================== -->
+  <!-- 5. Simplified Collision Primitive Dimensions (fast, jitter-free)    -->
+  <!-- =================================================================== -->
+  <xacro:property name="base_col_lx" value="0.360"/>
+  <xacro:property name="base_col_ly" value="0.145"/>
+  <xacro:property name="base_col_lz" value="0.095"/>
+  <xacro:property name="base_col_ox" value="0.005"/>
+  <xacro:property name="base_col_oy" value="0.0"/>
+  <xacro:property name="base_col_oz" value="0.009"/>
+
+  <xacro:property name="hip_col_lx" value="0.064"/>
+  <xacro:property name="hip_col_ly" value="0.040"/>
+  <xacro:property name="hip_col_lz" value="0.052"/>
+
+  <xacro:property name="thigh_col_radius" value="0.011"/>
+  <xacro:property name="thigh_col_length" value="0.114"/>
+
+  <xacro:property name="shin_col_radius" value="0.010"/>
+  <xacro:property name="shin_col_length" value="0.110"/>
+</robot>

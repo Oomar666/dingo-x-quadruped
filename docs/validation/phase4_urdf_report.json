@@ -1,0 +1,2489 @@
+{
+  "timestamp_utc": "2026-12-23T20:15:32.321205+00:00",
+  "workspace": "/home/mar/ros2_portfolio/adaptive_quadruped_ws",
+  "xacro_path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/src/quadruped_description/urdf/dingo_x.urdf.xacro",
+  "spec_path": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/cad/specs/dingo_x_cad_params.yaml",
+  "overall_pass": true,
+  "counts": {
+    "pass": 34,
+    "fail": 0,
+    "skip": 2,
+    "total": 36
+  },
+  "configurations": [
+    {
+      "config_name": "nominal_sim",
+      "enable_payload": false,
+      "use_sim": true,
+      "passed": true,
+      "checks": [
+        {
+          "name": "xacro_expand",
+          "status": "PASS",
+          "detail": "Expanded cleanly (36644 bytes, robot='dingo_x')",
+          "data": {
+            "bytes": 36644,
+            "robot_name": "dingo_x"
+          }
+        },
+        {
+          "name": "check_urdf",
+          "status": "PASS",
+          "detail": "check_urdf exited 0 ('Successfully Parsed XML')"
+        },
+        {
+          "name": "topology_18links_17joints",
+          "status": "PASS",
+          "detail": "Exact 18 links, 12 revolute joints, 5 fixed joints verified",
+          "data": {
+            "links": 18,
+            "revolute_joints": 12,
+            "fixed_joints": 5
+          }
+        },
+        {
+          "name": "joint_parameters",
+          "status": "PASS",
+          "detail": "All 17 joints match contract parent/child, origin, axis, ROM, effort, velocity, damping, friction"
+        },
+        {
+          "name": "inertials_and_masses",
+          "status": "PASS",
+          "detail": "Total mass=2.93010 kg (target 2.930 kg); all 18 link masses, CoMs, SPD & triangle-inequality tensors verified",
+          "data": {
+            "total_mass_kg": 2.9301,
+            "expected_total_mass_kg": 2.93,
+            "links": {
+              "base_link": {
+                "mass_kg": 1.39,
+                "com_m": [
+                  0.000353,
+                  0.0,
+                  -0.001806
+                ],
+                "eigvals": [
+                  0.002079692473160793,
+                  0.008832620000000001,
+                  0.01003889752683921
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "imu_link": {
+                "mass_kg": 0.0001,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1e-08,
+                  1e-08,
+                  1e-08
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  -0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  -0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              }
+            }
+          }
+        },
+        {
+          "name": "forward_kinematics",
+          "status": "PASS",
+          "detail": "Zero pose (z_tan=-0.2821 m) & nominal trailing-knee pose (x_knee=-0.0886 m < 0, z_tan=-0.2150 m) verified for all 4 legs",
+          "data": {
+            "zero_pose": {
+              "fl": {
+                "foot_center_m": [
+                  0.11165,
+                  0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "fr": {
+                "foot_center_m": [
+                  0.11165,
+                  -0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "rl": {
+                "foot_center_m": [
+                  -0.11165,
+                  0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "rr": {
+                "foot_center_m": [
+                  -0.11165,
+                  -0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              }
+            },
+            "nominal_pose": {
+              "fl": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  0.111626,
+                  0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "fr": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  -0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  0.111626,
+                  -0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "rl": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  -0.111674,
+                  0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "rr": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  -0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  -0.111674,
+                  -0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              }
+            }
+          }
+        },
+        {
+          "name": "visual_meshes_and_symmetry",
+          "status": "PASS",
+          "detail": "13 binary STL visual mesh refs verified across 13 unique files; FL/FR & RL/RR mirror symmetry max err=0.000 mm <= 0.50 mm",
+          "data": {
+            "mesh_ref_count": 13,
+            "unique_stl_count": 13,
+            "max_asymmetry_mm": 0.0,
+            "symmetry": {
+              "front_hip": {
+                "left_bbox_min_m": [
+                  -0.0274,
+                  -0.0132,
+                  -0.029
+                ],
+                "left_bbox_max_m": [
+                  0.0431,
+                  0.0323,
+                  0.029
+                ],
+                "right_bbox_min_m": [
+                  -0.0274,
+                  -0.0323,
+                  -0.029
+                ],
+                "right_bbox_max_m": [
+                  0.0431,
+                  0.0132,
+                  0.029
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "front_thigh": {
+                "left_bbox_min_m": [
+                  -0.01597,
+                  -0.0208,
+                  -0.1405
+                ],
+                "left_bbox_max_m": [
+                  0.016,
+                  0.0047,
+                  0.016
+                ],
+                "right_bbox_min_m": [
+                  -0.01597,
+                  -0.0047,
+                  -0.1405
+                ],
+                "right_bbox_max_m": [
+                  0.016,
+                  0.0208,
+                  0.016
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "front_shin": {
+                "left_bbox_min_m": [
+                  -0.01199,
+                  -0.0142,
+                  -0.13857
+                ],
+                "left_bbox_max_m": [
+                  0.0176,
+                  0.0148,
+                  0.04268
+                ],
+                "right_bbox_min_m": [
+                  -0.01199,
+                  -0.0148,
+                  -0.13857
+                ],
+                "right_bbox_max_m": [
+                  0.0176,
+                  0.0142,
+                  0.04268
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_hip": {
+                "left_bbox_min_m": [
+                  -0.0229,
+                  -0.0132,
+                  -0.029
+                ],
+                "left_bbox_max_m": [
+                  0.0476,
+                  0.0323,
+                  0.029
+                ],
+                "right_bbox_min_m": [
+                  -0.0229,
+                  -0.0323,
+                  -0.029
+                ],
+                "right_bbox_max_m": [
+                  0.0476,
+                  0.0132,
+                  0.029
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_thigh": {
+                "left_bbox_min_m": [
+                  -0.01597,
+                  -0.0208,
+                  -0.1405
+                ],
+                "left_bbox_max_m": [
+                  0.016,
+                  0.0047,
+                  0.016
+                ],
+                "right_bbox_min_m": [
+                  -0.01597,
+                  -0.0047,
+                  -0.1405
+                ],
+                "right_bbox_max_m": [
+                  0.016,
+                  0.0208,
+                  0.016
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_shin": {
+                "left_bbox_min_m": [
+                  -0.01199,
+                  -0.0142,
+                  -0.13857
+                ],
+                "left_bbox_max_m": [
+                  0.0176,
+                  0.0148,
+                  0.04268
+                ],
+                "right_bbox_min_m": [
+                  -0.01199,
+                  -0.0148,
+                  -0.13857
+                ],
+                "right_bbox_max_m": [
+                  0.0176,
+                  0.0142,
+                  0.04268
+                ],
+                "max_asymmetry_mm": 0.0
+              }
+            }
+          }
+        },
+        {
+          "name": "ros2_control",
+          "status": "PASS",
+          "detail": "Plugin=gz_ros2_control/GazeboSimSystem; 12 joints in exact canonical order with position cmd & position/velocity/effort state interfaces",
+          "data": {
+            "plugins": [
+              "gz_ros2_control/GazeboSimSystem"
+            ],
+            "joints": [
+              "fl_haa_joint",
+              "fl_hfe_joint",
+              "fl_kfe_joint",
+              "fr_haa_joint",
+              "fr_hfe_joint",
+              "fr_kfe_joint",
+              "rl_haa_joint",
+              "rl_hfe_joint",
+              "rl_kfe_joint",
+              "rr_haa_joint",
+              "rr_hfe_joint",
+              "rr_kfe_joint"
+            ]
+          }
+        },
+        {
+          "name": "gazebo_fortress_sdf",
+          "status": "PASS",
+          "detail": "SDF (18 links): imu_link & 4 foot_links preserved; 4 contact sensors bound to live SDF collisions; imu_sensor 200 Hz @ /imu/data_raw; GazeboSimROS2ControlPlugin present",
+          "data": {
+            "sdf_cli": "/usr/bin/ign sdf -p",
+            "sdf_link_count": 18,
+            "contacts": {
+              "fl": {
+                "sensor": "fl_contact_sensor",
+                "referenced_collision": "fl_foot_link_collision",
+                "link_sdf_collisions": [
+                  "fl_foot_link_collision"
+                ],
+                "matched": true
+              },
+              "fr": {
+                "sensor": "fr_contact_sensor",
+                "referenced_collision": "fr_foot_link_collision",
+                "link_sdf_collisions": [
+                  "fr_foot_link_collision"
+                ],
+                "matched": true
+              },
+              "rl": {
+                "sensor": "rl_contact_sensor",
+                "referenced_collision": "rl_foot_link_collision",
+                "link_sdf_collisions": [
+                  "rl_foot_link_collision"
+                ],
+                "matched": true
+              },
+              "rr": {
+                "sensor": "rr_contact_sensor",
+                "referenced_collision": "rr_foot_link_collision",
+                "link_sdf_collisions": [
+                  "rr_foot_link_collision"
+                ],
+                "matched": true
+              }
+            },
+            "imu": {
+              "type": "imu",
+              "update_rate_hz": 200.0,
+              "topic": "/imu/data_raw"
+            },
+            "plugins": [
+              [
+                "gz_ros2_control::GazeboSimROS2ControlPlugin",
+                "libgz_ros2_control-system.so"
+              ],
+              [
+                "ignition::gazebo::systems::OdometryPublisher",
+                "libignition-gazebo-odometry-publisher-system.so"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "config_name": "nominal_hw",
+      "enable_payload": false,
+      "use_sim": false,
+      "passed": true,
+      "checks": [
+        {
+          "name": "xacro_expand",
+          "status": "PASS",
+          "detail": "Expanded cleanly (36180 bytes, robot='dingo_x')",
+          "data": {
+            "bytes": 36180,
+            "robot_name": "dingo_x"
+          }
+        },
+        {
+          "name": "check_urdf",
+          "status": "PASS",
+          "detail": "check_urdf exited 0 ('Successfully Parsed XML')"
+        },
+        {
+          "name": "topology_18links_17joints",
+          "status": "PASS",
+          "detail": "Exact 18 links, 12 revolute joints, 5 fixed joints verified",
+          "data": {
+            "links": 18,
+            "revolute_joints": 12,
+            "fixed_joints": 5
+          }
+        },
+        {
+          "name": "joint_parameters",
+          "status": "PASS",
+          "detail": "All 17 joints match contract parent/child, origin, axis, ROM, effort, velocity, damping, friction"
+        },
+        {
+          "name": "inertials_and_masses",
+          "status": "PASS",
+          "detail": "Total mass=2.93010 kg (target 2.930 kg); all 18 link masses, CoMs, SPD & triangle-inequality tensors verified",
+          "data": {
+            "total_mass_kg": 2.9301,
+            "expected_total_mass_kg": 2.93,
+            "links": {
+              "base_link": {
+                "mass_kg": 1.39,
+                "com_m": [
+                  0.000353,
+                  0.0,
+                  -0.001806
+                ],
+                "eigvals": [
+                  0.002079692473160793,
+                  0.008832620000000001,
+                  0.01003889752683921
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "imu_link": {
+                "mass_kg": 0.0001,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1e-08,
+                  1e-08,
+                  1e-08
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  -0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  -0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              }
+            }
+          }
+        },
+        {
+          "name": "forward_kinematics",
+          "status": "PASS",
+          "detail": "Zero pose (z_tan=-0.2821 m) & nominal trailing-knee pose (x_knee=-0.0886 m < 0, z_tan=-0.2150 m) verified for all 4 legs",
+          "data": {
+            "zero_pose": {
+              "fl": {
+                "foot_center_m": [
+                  0.11165,
+                  0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "fr": {
+                "foot_center_m": [
+                  0.11165,
+                  -0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "rl": {
+                "foot_center_m": [
+                  -0.11165,
+                  0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "rr": {
+                "foot_center_m": [
+                  -0.11165,
+                  -0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              }
+            },
+            "nominal_pose": {
+              "fl": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  0.111626,
+                  0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "fr": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  -0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  0.111626,
+                  -0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "rl": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  -0.111674,
+                  0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "rr": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  -0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  -0.111674,
+                  -0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              }
+            }
+          }
+        },
+        {
+          "name": "visual_meshes_and_symmetry",
+          "status": "PASS",
+          "detail": "13 binary STL visual mesh refs verified across 13 unique files; FL/FR & RL/RR mirror symmetry max err=0.000 mm <= 0.50 mm",
+          "data": {
+            "mesh_ref_count": 13,
+            "unique_stl_count": 13,
+            "max_asymmetry_mm": 0.0,
+            "symmetry": {
+              "front_hip": {
+                "left_bbox_min_m": [
+                  -0.0274,
+                  -0.0132,
+                  -0.029
+                ],
+                "left_bbox_max_m": [
+                  0.0431,
+                  0.0323,
+                  0.029
+                ],
+                "right_bbox_min_m": [
+                  -0.0274,
+                  -0.0323,
+                  -0.029
+                ],
+                "right_bbox_max_m": [
+                  0.0431,
+                  0.0132,
+                  0.029
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "front_thigh": {
+                "left_bbox_min_m": [
+                  -0.01597,
+                  -0.0208,
+                  -0.1405
+                ],
+                "left_bbox_max_m": [
+                  0.016,
+                  0.0047,
+                  0.016
+                ],
+                "right_bbox_min_m": [
+                  -0.01597,
+                  -0.0047,
+                  -0.1405
+                ],
+                "right_bbox_max_m": [
+                  0.016,
+                  0.0208,
+                  0.016
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "front_shin": {
+                "left_bbox_min_m": [
+                  -0.01199,
+                  -0.0142,
+                  -0.13857
+                ],
+                "left_bbox_max_m": [
+                  0.0176,
+                  0.0148,
+                  0.04268
+                ],
+                "right_bbox_min_m": [
+                  -0.01199,
+                  -0.0148,
+                  -0.13857
+                ],
+                "right_bbox_max_m": [
+                  0.0176,
+                  0.0142,
+                  0.04268
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_hip": {
+                "left_bbox_min_m": [
+                  -0.0229,
+                  -0.0132,
+                  -0.029
+                ],
+                "left_bbox_max_m": [
+                  0.0476,
+                  0.0323,
+                  0.029
+                ],
+                "right_bbox_min_m": [
+                  -0.0229,
+                  -0.0323,
+                  -0.029
+                ],
+                "right_bbox_max_m": [
+                  0.0476,
+                  0.0132,
+                  0.029
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_thigh": {
+                "left_bbox_min_m": [
+                  -0.01597,
+                  -0.0208,
+                  -0.1405
+                ],
+                "left_bbox_max_m": [
+                  0.016,
+                  0.0047,
+                  0.016
+                ],
+                "right_bbox_min_m": [
+                  -0.01597,
+                  -0.0047,
+                  -0.1405
+                ],
+                "right_bbox_max_m": [
+                  0.016,
+                  0.0208,
+                  0.016
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_shin": {
+                "left_bbox_min_m": [
+                  -0.01199,
+                  -0.0142,
+                  -0.13857
+                ],
+                "left_bbox_max_m": [
+                  0.0176,
+                  0.0148,
+                  0.04268
+                ],
+                "right_bbox_min_m": [
+                  -0.01199,
+                  -0.0148,
+                  -0.13857
+                ],
+                "right_bbox_max_m": [
+                  0.0176,
+                  0.0142,
+                  0.04268
+                ],
+                "max_asymmetry_mm": 0.0
+              }
+            }
+          }
+        },
+        {
+          "name": "ros2_control",
+          "status": "PASS",
+          "detail": "Plugin=quadruped_hardware_interface/DingoXHardwareInterface; 12 joints in exact canonical order with position cmd & position/velocity/effort state interfaces",
+          "data": {
+            "plugins": [
+              "quadruped_hardware_interface/DingoXHardwareInterface"
+            ],
+            "joints": [
+              "fl_haa_joint",
+              "fl_hfe_joint",
+              "fl_kfe_joint",
+              "fr_haa_joint",
+              "fr_hfe_joint",
+              "fr_kfe_joint",
+              "rl_haa_joint",
+              "rl_hfe_joint",
+              "rl_kfe_joint",
+              "rr_haa_joint",
+              "rr_hfe_joint",
+              "rr_kfe_joint"
+            ]
+          }
+        },
+        {
+          "name": "gazebo_fortress_sdf",
+          "status": "SKIP",
+          "detail": "Skipped for use_sim=false (hardware configuration)"
+        }
+      ]
+    },
+    {
+      "config_name": "payload_sim",
+      "enable_payload": true,
+      "use_sim": true,
+      "passed": true,
+      "checks": [
+        {
+          "name": "xacro_expand",
+          "status": "PASS",
+          "detail": "Expanded cleanly (36645 bytes, robot='dingo_x')",
+          "data": {
+            "bytes": 36645,
+            "robot_name": "dingo_x"
+          }
+        },
+        {
+          "name": "check_urdf",
+          "status": "PASS",
+          "detail": "check_urdf exited 0 ('Successfully Parsed XML')"
+        },
+        {
+          "name": "topology_18links_17joints",
+          "status": "PASS",
+          "detail": "Exact 18 links, 12 revolute joints, 5 fixed joints verified",
+          "data": {
+            "links": 18,
+            "revolute_joints": 12,
+            "fixed_joints": 5
+          }
+        },
+        {
+          "name": "joint_parameters",
+          "status": "PASS",
+          "detail": "All 17 joints match contract parent/child, origin, axis, ROM, effort, velocity, damping, friction"
+        },
+        {
+          "name": "inertials_and_masses",
+          "status": "PASS",
+          "detail": "Total mass=3.18010 kg (target 3.180 kg); all 18 link masses, CoMs, SPD & triangle-inequality tensors verified",
+          "data": {
+            "total_mass_kg": 3.1801,
+            "expected_total_mass_kg": 3.18,
+            "links": {
+              "base_link": {
+                "mass_kg": 1.64,
+                "com_m": [
+                  0.001061,
+                  0.0,
+                  0.006396
+                ],
+                "eigvals": [
+                  0.0028009773452638263,
+                  0.009652709999999995,
+                  0.010287712654736169
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "imu_link": {
+                "mass_kg": 0.0001,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1e-08,
+                  1e-08,
+                  1e-08
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  -0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  -0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              }
+            }
+          }
+        },
+        {
+          "name": "forward_kinematics",
+          "status": "PASS",
+          "detail": "Zero pose (z_tan=-0.2821 m) & nominal trailing-knee pose (x_knee=-0.0886 m < 0, z_tan=-0.2150 m) verified for all 4 legs",
+          "data": {
+            "zero_pose": {
+              "fl": {
+                "foot_center_m": [
+                  0.11165,
+                  0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "fr": {
+                "foot_center_m": [
+                  0.11165,
+                  -0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "rl": {
+                "foot_center_m": [
+                  -0.11165,
+                  0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "rr": {
+                "foot_center_m": [
+                  -0.11165,
+                  -0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              }
+            },
+            "nominal_pose": {
+              "fl": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  0.111626,
+                  0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "fr": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  -0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  0.111626,
+                  -0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "rl": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  -0.111674,
+                  0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "rr": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  -0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  -0.111674,
+                  -0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              }
+            }
+          }
+        },
+        {
+          "name": "visual_meshes_and_symmetry",
+          "status": "PASS",
+          "detail": "13 binary STL visual mesh refs verified across 13 unique files; FL/FR & RL/RR mirror symmetry max err=0.000 mm <= 0.50 mm",
+          "data": {
+            "mesh_ref_count": 13,
+            "unique_stl_count": 13,
+            "max_asymmetry_mm": 0.0,
+            "symmetry": {
+              "front_hip": {
+                "left_bbox_min_m": [
+                  -0.0274,
+                  -0.0132,
+                  -0.029
+                ],
+                "left_bbox_max_m": [
+                  0.0431,
+                  0.0323,
+                  0.029
+                ],
+                "right_bbox_min_m": [
+                  -0.0274,
+                  -0.0323,
+                  -0.029
+                ],
+                "right_bbox_max_m": [
+                  0.0431,
+                  0.0132,
+                  0.029
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "front_thigh": {
+                "left_bbox_min_m": [
+                  -0.01597,
+                  -0.0208,
+                  -0.1405
+                ],
+                "left_bbox_max_m": [
+                  0.016,
+                  0.0047,
+                  0.016
+                ],
+                "right_bbox_min_m": [
+                  -0.01597,
+                  -0.0047,
+                  -0.1405
+                ],
+                "right_bbox_max_m": [
+                  0.016,
+                  0.0208,
+                  0.016
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "front_shin": {
+                "left_bbox_min_m": [
+                  -0.01199,
+                  -0.0142,
+                  -0.13857
+                ],
+                "left_bbox_max_m": [
+                  0.0176,
+                  0.0148,
+                  0.04268
+                ],
+                "right_bbox_min_m": [
+                  -0.01199,
+                  -0.0148,
+                  -0.13857
+                ],
+                "right_bbox_max_m": [
+                  0.0176,
+                  0.0142,
+                  0.04268
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_hip": {
+                "left_bbox_min_m": [
+                  -0.0229,
+                  -0.0132,
+                  -0.029
+                ],
+                "left_bbox_max_m": [
+                  0.0476,
+                  0.0323,
+                  0.029
+                ],
+                "right_bbox_min_m": [
+                  -0.0229,
+                  -0.0323,
+                  -0.029
+                ],
+                "right_bbox_max_m": [
+                  0.0476,
+                  0.0132,
+                  0.029
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_thigh": {
+                "left_bbox_min_m": [
+                  -0.01597,
+                  -0.0208,
+                  -0.1405
+                ],
+                "left_bbox_max_m": [
+                  0.016,
+                  0.0047,
+                  0.016
+                ],
+                "right_bbox_min_m": [
+                  -0.01597,
+                  -0.0047,
+                  -0.1405
+                ],
+                "right_bbox_max_m": [
+                  0.016,
+                  0.0208,
+                  0.016
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_shin": {
+                "left_bbox_min_m": [
+                  -0.01199,
+                  -0.0142,
+                  -0.13857
+                ],
+                "left_bbox_max_m": [
+                  0.0176,
+                  0.0148,
+                  0.04268
+                ],
+                "right_bbox_min_m": [
+                  -0.01199,
+                  -0.0148,
+                  -0.13857
+                ],
+                "right_bbox_max_m": [
+                  0.0176,
+                  0.0142,
+                  0.04268
+                ],
+                "max_asymmetry_mm": 0.0
+              }
+            }
+          }
+        },
+        {
+          "name": "ros2_control",
+          "status": "PASS",
+          "detail": "Plugin=gz_ros2_control/GazeboSimSystem; 12 joints in exact canonical order with position cmd & position/velocity/effort state interfaces",
+          "data": {
+            "plugins": [
+              "gz_ros2_control/GazeboSimSystem"
+            ],
+            "joints": [
+              "fl_haa_joint",
+              "fl_hfe_joint",
+              "fl_kfe_joint",
+              "fr_haa_joint",
+              "fr_hfe_joint",
+              "fr_kfe_joint",
+              "rl_haa_joint",
+              "rl_hfe_joint",
+              "rl_kfe_joint",
+              "rr_haa_joint",
+              "rr_hfe_joint",
+              "rr_kfe_joint"
+            ]
+          }
+        },
+        {
+          "name": "gazebo_fortress_sdf",
+          "status": "PASS",
+          "detail": "SDF (18 links): imu_link & 4 foot_links preserved; 4 contact sensors bound to live SDF collisions; imu_sensor 200 Hz @ /imu/data_raw; GazeboSimROS2ControlPlugin present",
+          "data": {
+            "sdf_cli": "/usr/bin/ign sdf -p",
+            "sdf_link_count": 18,
+            "contacts": {
+              "fl": {
+                "sensor": "fl_contact_sensor",
+                "referenced_collision": "fl_foot_link_collision",
+                "link_sdf_collisions": [
+                  "fl_foot_link_collision"
+                ],
+                "matched": true
+              },
+              "fr": {
+                "sensor": "fr_contact_sensor",
+                "referenced_collision": "fr_foot_link_collision",
+                "link_sdf_collisions": [
+                  "fr_foot_link_collision"
+                ],
+                "matched": true
+              },
+              "rl": {
+                "sensor": "rl_contact_sensor",
+                "referenced_collision": "rl_foot_link_collision",
+                "link_sdf_collisions": [
+                  "rl_foot_link_collision"
+                ],
+                "matched": true
+              },
+              "rr": {
+                "sensor": "rr_contact_sensor",
+                "referenced_collision": "rr_foot_link_collision",
+                "link_sdf_collisions": [
+                  "rr_foot_link_collision"
+                ],
+                "matched": true
+              }
+            },
+            "imu": {
+              "type": "imu",
+              "update_rate_hz": 200.0,
+              "topic": "/imu/data_raw"
+            },
+            "plugins": [
+              [
+                "gz_ros2_control::GazeboSimROS2ControlPlugin",
+                "libgz_ros2_control-system.so"
+              ],
+              [
+                "ignition::gazebo::systems::OdometryPublisher",
+                "libignition-gazebo-odometry-publisher-system.so"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "config_name": "payload_hw",
+      "enable_payload": true,
+      "use_sim": false,
+      "passed": true,
+      "checks": [
+        {
+          "name": "xacro_expand",
+          "status": "PASS",
+          "detail": "Expanded cleanly (36181 bytes, robot='dingo_x')",
+          "data": {
+            "bytes": 36181,
+            "robot_name": "dingo_x"
+          }
+        },
+        {
+          "name": "check_urdf",
+          "status": "PASS",
+          "detail": "check_urdf exited 0 ('Successfully Parsed XML')"
+        },
+        {
+          "name": "topology_18links_17joints",
+          "status": "PASS",
+          "detail": "Exact 18 links, 12 revolute joints, 5 fixed joints verified",
+          "data": {
+            "links": 18,
+            "revolute_joints": 12,
+            "fixed_joints": 5
+          }
+        },
+        {
+          "name": "joint_parameters",
+          "status": "PASS",
+          "detail": "All 17 joints match contract parent/child, origin, axis, ROM, effort, velocity, damping, friction"
+        },
+        {
+          "name": "inertials_and_masses",
+          "status": "PASS",
+          "detail": "Total mass=3.18010 kg (target 3.180 kg); all 18 link masses, CoMs, SPD & triangle-inequality tensors verified",
+          "data": {
+            "total_mass_kg": 3.1801,
+            "expected_total_mass_kg": 3.18,
+            "links": {
+              "base_link": {
+                "mass_kg": 1.64,
+                "com_m": [
+                  0.001061,
+                  0.0,
+                  0.006396
+                ],
+                "eigvals": [
+                  0.0028009773452638263,
+                  0.009652709999999995,
+                  0.010287712654736169
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "imu_link": {
+                "mass_kg": 0.0001,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1e-08,
+                  1e-08,
+                  1e-08
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fl_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  -0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "fr_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rl_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_hip_link": {
+                "mass_kg": 0.22,
+                "com_m": [
+                  0.0,
+                  -0.026,
+                  0.0
+                ],
+                "eigvals": [
+                  0.00010129,
+                  0.00013567,
+                  0.00014529
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_thigh_link": {
+                "mass_kg": 0.075,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.065
+                ],
+                "eigvals": [
+                  8.5e-06,
+                  0.00010922,
+                  0.00011053
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_shin_link": {
+                "mass_kg": 0.065,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  -0.06905
+                ],
+                "eigvals": [
+                  4.79e-06,
+                  0.00010547,
+                  0.00010593
+                ],
+                "spd": true,
+                "triangle_ok": true
+              },
+              "rr_foot_link": {
+                "mass_kg": 0.025,
+                "com_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "eigvals": [
+                  1.96e-06,
+                  1.96e-06,
+                  1.96e-06
+                ],
+                "spd": true,
+                "triangle_ok": true
+              }
+            }
+          }
+        },
+        {
+          "name": "forward_kinematics",
+          "status": "PASS",
+          "detail": "Zero pose (z_tan=-0.2821 m) & nominal trailing-knee pose (x_knee=-0.0886 m < 0, z_tan=-0.2150 m) verified for all 4 legs",
+          "data": {
+            "zero_pose": {
+              "fl": {
+                "foot_center_m": [
+                  0.11165,
+                  0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "fr": {
+                "foot_center_m": [
+                  0.11165,
+                  -0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "rl": {
+                "foot_center_m": [
+                  -0.11165,
+                  0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              },
+              "rr": {
+                "foot_center_m": [
+                  -0.11165,
+                  -0.113,
+                  -0.2681
+                ],
+                "foot_tangent_z_m": -0.2821
+              }
+            },
+            "nominal_pose": {
+              "fl": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  0.111626,
+                  0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "fr": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  -0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  0.111626,
+                  -0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "rl": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  -0.111674,
+                  0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              },
+              "rr": {
+                "knee_in_hip_m": [
+                  -0.088642,
+                  -0.052,
+                  -0.095093
+                ],
+                "foot_center_m": [
+                  -0.111674,
+                  -0.113,
+                  -0.201011
+                ],
+                "foot_tangent_z_m": -0.215011
+              }
+            }
+          }
+        },
+        {
+          "name": "visual_meshes_and_symmetry",
+          "status": "PASS",
+          "detail": "13 binary STL visual mesh refs verified across 13 unique files; FL/FR & RL/RR mirror symmetry max err=0.000 mm <= 0.50 mm",
+          "data": {
+            "mesh_ref_count": 13,
+            "unique_stl_count": 13,
+            "max_asymmetry_mm": 0.0,
+            "symmetry": {
+              "front_hip": {
+                "left_bbox_min_m": [
+                  -0.0274,
+                  -0.0132,
+                  -0.029
+                ],
+                "left_bbox_max_m": [
+                  0.0431,
+                  0.0323,
+                  0.029
+                ],
+                "right_bbox_min_m": [
+                  -0.0274,
+                  -0.0323,
+                  -0.029
+                ],
+                "right_bbox_max_m": [
+                  0.0431,
+                  0.0132,
+                  0.029
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "front_thigh": {
+                "left_bbox_min_m": [
+                  -0.01597,
+                  -0.0208,
+                  -0.1405
+                ],
+                "left_bbox_max_m": [
+                  0.016,
+                  0.0047,
+                  0.016
+                ],
+                "right_bbox_min_m": [
+                  -0.01597,
+                  -0.0047,
+                  -0.1405
+                ],
+                "right_bbox_max_m": [
+                  0.016,
+                  0.0208,
+                  0.016
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "front_shin": {
+                "left_bbox_min_m": [
+                  -0.01199,
+                  -0.0142,
+                  -0.13857
+                ],
+                "left_bbox_max_m": [
+                  0.0176,
+                  0.0148,
+                  0.04268
+                ],
+                "right_bbox_min_m": [
+                  -0.01199,
+                  -0.0148,
+                  -0.13857
+                ],
+                "right_bbox_max_m": [
+                  0.0176,
+                  0.0142,
+                  0.04268
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_hip": {
+                "left_bbox_min_m": [
+                  -0.0229,
+                  -0.0132,
+                  -0.029
+                ],
+                "left_bbox_max_m": [
+                  0.0476,
+                  0.0323,
+                  0.029
+                ],
+                "right_bbox_min_m": [
+                  -0.0229,
+                  -0.0323,
+                  -0.029
+                ],
+                "right_bbox_max_m": [
+                  0.0476,
+                  0.0132,
+                  0.029
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_thigh": {
+                "left_bbox_min_m": [
+                  -0.01597,
+                  -0.0208,
+                  -0.1405
+                ],
+                "left_bbox_max_m": [
+                  0.016,
+                  0.0047,
+                  0.016
+                ],
+                "right_bbox_min_m": [
+                  -0.01597,
+                  -0.0047,
+                  -0.1405
+                ],
+                "right_bbox_max_m": [
+                  0.016,
+                  0.0208,
+                  0.016
+                ],
+                "max_asymmetry_mm": 0.0
+              },
+              "rear_shin": {
+                "left_bbox_min_m": [
+                  -0.01199,
+                  -0.0142,
+                  -0.13857
+                ],
+                "left_bbox_max_m": [
+                  0.0176,
+                  0.0148,
+                  0.04268
+                ],
+                "right_bbox_min_m": [
+                  -0.01199,
+                  -0.0148,
+                  -0.13857
+                ],
+                "right_bbox_max_m": [
+                  0.0176,
+                  0.0142,
+                  0.04268
+                ],
+                "max_asymmetry_mm": 0.0
+              }
+            }
+          }
+        },
+        {
+          "name": "ros2_control",
+          "status": "PASS",
+          "detail": "Plugin=quadruped_hardware_interface/DingoXHardwareInterface; 12 joints in exact canonical order with position cmd & position/velocity/effort state interfaces",
+          "data": {
+            "plugins": [
+              "quadruped_hardware_interface/DingoXHardwareInterface"
+            ],
+            "joints": [
+              "fl_haa_joint",
+              "fl_hfe_joint",
+              "fl_kfe_joint",
+              "fr_haa_joint",
+              "fr_hfe_joint",
+              "fr_kfe_joint",
+              "rl_haa_joint",
+              "rl_hfe_joint",
+              "rl_kfe_joint",
+              "rr_haa_joint",
+              "rr_hfe_joint",
+              "rr_kfe_joint"
+            ]
+          }
+        },
+        {
+          "name": "gazebo_fortress_sdf",
+          "status": "SKIP",
+          "detail": "Skipped for use_sim=false (hardware configuration)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1398 @@
+{
+  "generated_utc": "2026-12-23T19:10:27.858603+00:00",
+  "mesh_directory": "/home/mar/ros2_portfolio/adaptive_quadruped_ws/cad/reference_dingo/meshes",
+  "summary": {
+    "stl_count": 25,
+    "dae_count": 10,
+    "total_stl_bytes": 9011500,
+    "total_dae_bytes": 5728923,
+    "total_stl_triangles": 180188,
+    "stl_detected_units": {
+      "meters": 25
+    }
+  },
+  "stl_meshes": [
+    {
+      "filename": "FL_link1.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 260684,
+      "sha256": "dcd26e28aae7b86c51c5aaee63649366ba77e22d1567b9e39c965a864029c760",
+      "triangle_count": 5212,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.0132,
+          -0.029,
+          -0.0274
+        ],
+        "max": [
+          0.0323,
+          0.029,
+          0.0431
+        ],
+        "extent": [
+          0.0455,
+          0.058,
+          0.0705
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.0132,
+        "max_x": 0.0323,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0274,
+        "max_z": 0.0431,
+        "extent_xyz": [
+          0.0455,
+          0.058,
+          0.0705
+        ],
+        "centroid_xyz": [
+          0.00955,
+          0.0,
+          0.00785
+        ]
+      }
+    },
+    {
+      "filename": "FL_link2.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 346484,
+      "sha256": "26b6784234d69d9f0d4528af908698912b696e05250e78277e236054bf5f25bc",
+      "triangle_count": 6928,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.015996,
+          -0.015968,
+          -0.0047
+        ],
+        "max": [
+          0.1405,
+          0.015998,
+          0.0208
+        ],
+        "extent": [
+          0.156496,
+          0.031966,
+          0.0255
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.015996,
+        "max_x": 0.1405,
+        "min_y": -0.015968,
+        "max_y": 0.015998,
+        "min_z": -0.0047,
+        "max_z": 0.0208,
+        "extent_xyz": [
+          0.156496,
+          0.031966,
+          0.0255
+        ],
+        "centroid_xyz": [
+          0.062252,
+          1.5e-05,
+          0.00805
+        ]
+      }
+    },
+    {
+      "filename": "FL_link3.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 447784,
+      "sha256": "45b946cf5825529472de4a4156133a53c5bb645107591569e61f94327986f505",
+      "triangle_count": 8954,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.042682,
+          -0.01199,
+          -0.0148
+        ],
+        "max": [
+          0.138569,
+          0.017604,
+          0.0142
+        ],
+        "extent": [
+          0.181251,
+          0.029593,
+          0.029
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.042682,
+        "max_x": 0.138569,
+        "min_y": -0.01199,
+        "max_y": 0.017604,
+        "min_z": -0.0148,
+        "max_z": 0.0142,
+        "extent_xyz": [
+          0.181251,
+          0.029593,
+          0.029
+        ],
+        "centroid_xyz": [
+          0.047944,
+          0.002807,
+          -0.0003
+        ]
+      }
+    },
+    {
+      "filename": "FL_link4.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 163584,
+      "sha256": "70aa8ad722c8dc86b7203b268d5bb02dc3194ba24e459e1fd7b8e3a4aba93d31",
+      "triangle_count": 3270,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.011941,
+          -0.004228,
+          -0.008933
+        ],
+        "max": [
+          0.003755,
+          0.011989,
+          0.008933
+        ],
+        "extent": [
+          0.015695,
+          0.016217,
+          0.017865
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.011941,
+        "max_x": 0.003755,
+        "min_y": -0.004228,
+        "max_y": 0.011989,
+        "min_z": -0.008933,
+        "max_z": 0.008933,
+        "extent_xyz": [
+          0.015695,
+          0.016217,
+          0.017865
+        ],
+        "centroid_xyz": [
+          -0.004093,
+          0.00388,
+          0.0
+        ]
+      }
+    },
+    {
+      "filename": "FR_link1.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 261784,
+      "sha256": "2a4a9cf71061a55a04c749ce97c3064752656170307e261d2f90f091cbb65002",
+      "triangle_count": 5234,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.0323,
+          -0.029,
+          -0.0274
+        ],
+        "max": [
+          0.0132,
+          0.029,
+          0.0431
+        ],
+        "extent": [
+          0.0455,
+          0.058,
+          0.0705
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.0323,
+        "max_x": 0.0132,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0274,
+        "max_z": 0.0431,
+        "extent_xyz": [
+          0.0455,
+          0.058,
+          0.0705
+        ],
+        "centroid_xyz": [
+          -0.00955,
+          0.0,
+          0.00785
+        ]
+      }
+    },
+    {
+      "filename": "FR_link2.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 344684,
+      "sha256": "cb40df76f0db58d238dbda2425959defe4849a87a5db10dc9d3a23427c48aeab",
+      "triangle_count": 6892,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.015968,
+          -0.015974,
+          -0.0208
+        ],
+        "max": [
+          0.140347,
+          0.015996,
+          0.0047
+        ],
+        "extent": [
+          0.156315,
+          0.03197,
+          0.0255
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.015968,
+        "max_x": 0.140347,
+        "min_y": -0.015974,
+        "max_y": 0.015996,
+        "min_z": -0.0208,
+        "max_z": 0.0047,
+        "extent_xyz": [
+          0.156315,
+          0.03197,
+          0.0255
+        ],
+        "centroid_xyz": [
+          0.06219,
+          1.1e-05,
+          -0.00805
+        ]
+      }
+    },
+    {
+      "filename": "FR_link3.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 450384,
+      "sha256": "5cd23dd9cf84dd38a5c4a22a7469ed70c4b07ae17e101d55fc3122921e25f1d8",
+      "triangle_count": 9006,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.042682,
+          -0.01199,
+          -0.0142
+        ],
+        "max": [
+          0.138569,
+          0.017604,
+          0.0148
+        ],
+        "extent": [
+          0.181251,
+          0.029593,
+          0.029
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.042682,
+        "max_x": 0.138569,
+        "min_y": -0.01199,
+        "max_y": 0.017604,
+        "min_z": -0.0142,
+        "max_z": 0.0148,
+        "extent_xyz": [
+          0.181251,
+          0.029593,
+          0.029
+        ],
+        "centroid_xyz": [
+          0.047944,
+          0.002807,
+          0.0003
+        ]
+      }
+    },
+    {
+      "filename": "FR_link4.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 163584,
+      "sha256": "0b192523723b7d9a9f4eaf2a93c94d09a15e5de91c3b9cb7863a1a88b7c8c9b9",
+      "triangle_count": 3270,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.011941,
+          -0.004228,
+          -0.008933
+        ],
+        "max": [
+          0.003755,
+          0.011989,
+          0.008933
+        ],
+        "extent": [
+          0.015695,
+          0.016217,
+          0.017865
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.011941,
+        "max_x": 0.003755,
+        "min_y": -0.004228,
+        "max_y": 0.011989,
+        "min_z": -0.008933,
+        "max_z": 0.008933,
+        "extent_xyz": [
+          0.015695,
+          0.016217,
+          0.017865
+        ],
+        "centroid_xyz": [
+          -0.004093,
+          0.00388,
+          0.0
+        ]
+      }
+    },
+    {
+      "filename": "L_link1_collision.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 684,
+      "sha256": "b747d9936b817c3ba1202fa9097025612405eb01cb804e559135edd86005a492",
+      "triangle_count": 12,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.0115,
+          -0.029,
+          -0.0229
+        ],
+        "max": [
+          0.0285,
+          0.029,
+          0.0431
+        ],
+        "extent": [
+          0.04,
+          0.058,
+          0.066
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.0115,
+        "max_x": 0.0285,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0229,
+        "max_z": 0.0431,
+        "extent_xyz": [
+          0.04,
+          0.058,
+          0.066
+        ],
+        "centroid_xyz": [
+          0.0085,
+          0.0,
+          0.0101
+        ]
+      }
+    },
+    {
+      "filename": "L_link2_collision.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 14884,
+      "sha256": "13e5266b9ae3ab03f18048065b53a1155695ae3b37d8ef2b6406b5b7ffc876ee",
+      "triangle_count": 296,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.015,
+          -0.015,
+          -0.0047
+        ],
+        "max": [
+          0.140347,
+          0.015,
+          0.0133
+        ],
+        "extent": [
+          0.155347,
+          0.03,
+          0.018
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.015,
+        "max_x": 0.140347,
+        "min_y": -0.015,
+        "max_y": 0.015,
+        "min_z": -0.0047,
+        "max_z": 0.0133,
+        "extent_xyz": [
+          0.155347,
+          0.03,
+          0.018
+        ],
+        "centroid_xyz": [
+          0.062673,
+          0.0,
+          0.0043
+        ]
+      }
+    },
+    {
+      "filename": "L_link3_collision.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 32884,
+      "sha256": "001773f32eac93038dd2204d21be5bfc54922f482e59cfc596813c5c80a7a33f",
+      "triangle_count": 656,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.042682,
+          -0.01199,
+          -0.014
+        ],
+        "max": [
+          0.138569,
+          0.017604,
+          0.014
+        ],
+        "extent": [
+          0.181251,
+          0.029593,
+          0.028
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.042682,
+        "max_x": 0.138569,
+        "min_y": -0.01199,
+        "max_y": 0.017604,
+        "min_z": -0.014,
+        "max_z": 0.014,
+        "extent_xyz": [
+          0.181251,
+          0.029593,
+          0.028
+        ],
+        "centroid_xyz": [
+          0.047944,
+          0.002807,
+          0.0
+        ]
+      }
+    },
+    {
+      "filename": "RL_link1.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 259884,
+      "sha256": "a25188b3f97b9c9a6ac468a77c435122c4108cef04428181530d3d5d624376d9",
+      "triangle_count": 5196,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.0132,
+          -0.029,
+          -0.0229
+        ],
+        "max": [
+          0.0323,
+          0.029,
+          0.0476
+        ],
+        "extent": [
+          0.0455,
+          0.058,
+          0.0705
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.0132,
+        "max_x": 0.0323,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0229,
+        "max_z": 0.0476,
+        "extent_xyz": [
+          0.0455,
+          0.058,
+          0.0705
+        ],
+        "centroid_xyz": [
+          0.00955,
+          0.0,
+          0.01235
+        ]
+      }
+    },
+    {
+      "filename": "RL_link2.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 346484,
+      "sha256": "04fd75b23ed782b7a813f24276ef5e1f4aa7eba485694325fbc7a9695cec45d9",
+      "triangle_count": 6928,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.015996,
+          -0.015968,
+          -0.0047
+        ],
+        "max": [
+          0.1405,
+          0.015998,
+          0.0208
+        ],
+        "extent": [
+          0.156496,
+          0.031966,
+          0.0255
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.015996,
+        "max_x": 0.1405,
+        "min_y": -0.015968,
+        "max_y": 0.015998,
+        "min_z": -0.0047,
+        "max_z": 0.0208,
+        "extent_xyz": [
+          0.156496,
+          0.031966,
+          0.0255
+        ],
+        "centroid_xyz": [
+          0.062252,
+          1.5e-05,
+          0.00805
+        ]
+      }
+    },
+    {
+      "filename": "RL_link3.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 447784,
+      "sha256": "bd0f31438a6adc042293db4b196573d47661ba134c3f9740b7a7013004d9504e",
+      "triangle_count": 8954,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.042682,
+          -0.01199,
+          -0.0148
+        ],
+        "max": [
+          0.138569,
+          0.017604,
+          0.0142
+        ],
+        "extent": [
+          0.181251,
+          0.029593,
+          0.029
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.042682,
+        "max_x": 0.138569,
+        "min_y": -0.01199,
+        "max_y": 0.017604,
+        "min_z": -0.0148,
+        "max_z": 0.0142,
+        "extent_xyz": [
+          0.181251,
+          0.029593,
+          0.029
+        ],
+        "centroid_xyz": [
+          0.047944,
+          0.002807,
+          -0.0003
+        ]
+      }
+    },
+    {
+      "filename": "RL_link4.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 163584,
+      "sha256": "2bad7156ac4904cb55e0d299ba724435d740e1edb806f40a891b63247f674223",
+      "triangle_count": 3270,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.011941,
+          -0.004228,
+          -0.008933
+        ],
+        "max": [
+          0.003755,
+          0.011989,
+          0.008933
+        ],
+        "extent": [
+          0.015695,
+          0.016217,
+          0.017865
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.011941,
+        "max_x": 0.003755,
+        "min_y": -0.004228,
+        "max_y": 0.011989,
+        "min_z": -0.008933,
+        "max_z": 0.008933,
+        "extent_xyz": [
+          0.015695,
+          0.016217,
+          0.017865
+        ],
+        "centroid_xyz": [
+          -0.004093,
+          0.00388,
+          0.0
+        ]
+      }
+    },
+    {
+      "filename": "RR_link1.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 261984,
+      "sha256": "61f8b94c0a160dfe93cb1f537b7525c5d029162e4eac1beb974c391779b0b26e",
+      "triangle_count": 5238,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.0323,
+          -0.029,
+          -0.0229
+        ],
+        "max": [
+          0.0132,
+          0.029,
+          0.0476
+        ],
+        "extent": [
+          0.0455,
+          0.058,
+          0.0705
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.0323,
+        "max_x": 0.0132,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0229,
+        "max_z": 0.0476,
+        "extent_xyz": [
+          0.0455,
+          0.058,
+          0.0705
+        ],
+        "centroid_xyz": [
+          -0.00955,
+          0.0,
+          0.01235
+        ]
+      }
+    },
+    {
+      "filename": "RR_link2.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 344684,
+      "sha256": "7ea317221539716f1a0e3da6ae0d26c959ede809897a41c39ba52126a9c22e73",
+      "triangle_count": 6892,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.015968,
+          -0.015974,
+          -0.0208
+        ],
+        "max": [
+          0.140347,
+          0.015996,
+          0.0047
+        ],
+        "extent": [
+          0.156315,
+          0.03197,
+          0.0255
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.015968,
+        "max_x": 0.140347,
+        "min_y": -0.015974,
+        "max_y": 0.015996,
+        "min_z": -0.0208,
+        "max_z": 0.0047,
+        "extent_xyz": [
+          0.156315,
+          0.03197,
+          0.0255
+        ],
+        "centroid_xyz": [
+          0.06219,
+          1.1e-05,
+          -0.00805
+        ]
+      }
+    },
+    {
+      "filename": "RR_link3.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 450384,
+      "sha256": "b0f3d1f8acc53430b315a81909335581c6486ae30bd286b1caebba9bbd4a4429",
+      "triangle_count": 9006,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.042682,
+          -0.01199,
+          -0.0142
+        ],
+        "max": [
+          0.138569,
+          0.017604,
+          0.0148
+        ],
+        "extent": [
+          0.181251,
+          0.029593,
+          0.029
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.042682,
+        "max_x": 0.138569,
+        "min_y": -0.01199,
+        "max_y": 0.017604,
+        "min_z": -0.0142,
+        "max_z": 0.0148,
+        "extent_xyz": [
+          0.181251,
+          0.029593,
+          0.029
+        ],
+        "centroid_xyz": [
+          0.047944,
+          0.002807,
+          0.0003
+        ]
+      }
+    },
+    {
+      "filename": "RR_link4.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 163584,
+      "sha256": "007db5e7a2836650006f54a69e62babdd3646bcc3a7e76ce2f8658026d6d8998",
+      "triangle_count": 3270,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.011941,
+          -0.004228,
+          -0.008933
+        ],
+        "max": [
+          0.003755,
+          0.011989,
+          0.008933
+        ],
+        "extent": [
+          0.015695,
+          0.016217,
+          0.017865
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.011941,
+        "max_x": 0.003755,
+        "min_y": -0.004228,
+        "max_y": 0.011989,
+        "min_z": -0.008933,
+        "max_z": 0.008933,
+        "extent_xyz": [
+          0.015695,
+          0.016217,
+          0.017865
+        ],
+        "centroid_xyz": [
+          -0.004093,
+          0.00388,
+          0.0
+        ]
+      }
+    },
+    {
+      "filename": "R_link1_collision.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 684,
+      "sha256": "75d7426833e5e19c6e80ee167d2fffc1979563c0357783bcfa286e730630a2c6",
+      "triangle_count": 12,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.0285,
+          -0.029,
+          -0.0229
+        ],
+        "max": [
+          0.0115,
+          0.029,
+          0.0431
+        ],
+        "extent": [
+          0.04,
+          0.058,
+          0.066
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.0285,
+        "max_x": 0.0115,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0229,
+        "max_z": 0.0431,
+        "extent_xyz": [
+          0.04,
+          0.058,
+          0.066
+        ],
+        "centroid_xyz": [
+          -0.0085,
+          0.0,
+          0.0101
+        ]
+      }
+    },
+    {
+      "filename": "R_link2_collision.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 14884,
+      "sha256": "a6fb12000a4b5f3ffc230eb567694bd176e64f94a9dfa5b6a6b6828f2fdc1c8c",
+      "triangle_count": 296,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.015,
+          -0.015,
+          -0.0133
+        ],
+        "max": [
+          0.140347,
+          0.015,
+          0.0047
+        ],
+        "extent": [
+          0.155347,
+          0.03,
+          0.018
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.015,
+        "max_x": 0.140347,
+        "min_y": -0.015,
+        "max_y": 0.015,
+        "min_z": -0.0133,
+        "max_z": 0.0047,
+        "extent_xyz": [
+          0.155347,
+          0.03,
+          0.018
+        ],
+        "centroid_xyz": [
+          0.062673,
+          0.0,
+          -0.0043
+        ]
+      }
+    },
+    {
+      "filename": "R_link3_collision.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 32984,
+      "sha256": "aca48daf86119677bf9ceca4b669ff19c766b203c8a53e74386b6d49096f4f4a",
+      "triangle_count": 658,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.042682,
+          -0.01199,
+          -0.014
+        ],
+        "max": [
+          0.138569,
+          0.017604,
+          0.014
+        ],
+        "extent": [
+          0.181251,
+          0.029593,
+          0.028
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.042682,
+        "max_x": 0.138569,
+        "min_y": -0.01199,
+        "max_y": 0.017604,
+        "min_z": -0.014,
+        "max_z": 0.014,
+        "extent_xyz": [
+          0.181251,
+          0.029593,
+          0.028
+        ],
+        "centroid_xyz": [
+          0.047944,
+          0.002807,
+          0.0
+        ]
+      }
+    },
+    {
+      "filename": "base_collision.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 12684,
+      "sha256": "3add3867e3b7119fb152268c79d2d84976e74060c01c376bf6fcb94893e22a86",
+      "triangle_count": 252,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.18054,
+          -0.081,
+          -0.0634
+        ],
+        "max": [
+          0.1976,
+          0.081,
+          0.0531
+        ],
+        "extent": [
+          0.37814,
+          0.162,
+          0.1165
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.18054,
+        "max_x": 0.1976,
+        "min_y": -0.081,
+        "max_y": 0.081,
+        "min_z": -0.0634,
+        "max_z": 0.0531,
+        "extent_xyz": [
+          0.37814,
+          0.162,
+          0.1165
+        ],
+        "centroid_xyz": [
+          0.00853,
+          0.0,
+          -0.00515
+        ]
+      }
+    },
+    {
+      "filename": "base_link.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 3945984,
+      "sha256": "fb456c58572be8a289501d59d1d11a257cd4788e91b5c7d01a9fee9b702717c2",
+      "triangle_count": 78918,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.18864,
+          -0.081,
+          -0.0632
+        ],
+        "max": [
+          0.1986,
+          0.081,
+          0.0531
+        ],
+        "extent": [
+          0.38724,
+          0.162,
+          0.1163
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.18864,
+        "max_x": 0.1986,
+        "min_y": -0.081,
+        "max_y": 0.081,
+        "min_z": -0.0632,
+        "max_z": 0.0531,
+        "extent_xyz": [
+          0.38724,
+          0.162,
+          0.1163
+        ],
+        "centroid_xyz": [
+          0.00498,
+          0.0,
+          -0.00505
+        ]
+      }
+    },
+    {
+      "filename": "link4_collision.STL",
+      "format": "binary_stl",
+      "file_size_bytes": 78484,
+      "sha256": "06a18fa4cd51cf1ad0b5ac8deda7ba77eeb1f91a7ea85ca3b0801f7ef7316ab1",
+      "triangle_count": 1568,
+      "detected_unit": "meters",
+      "scale_to_meters": 1.0,
+      "raw_bbox": {
+        "min": [
+          -0.011986,
+          -0.004285,
+          -0.008992
+        ],
+        "max": [
+          0.00381,
+          0.012039,
+          0.008999
+        ],
+        "extent": [
+          0.015796,
+          0.016324,
+          0.017991
+        ]
+      },
+      "bbox_meters": {
+        "min_x": -0.011986,
+        "max_x": 0.00381,
+        "min_y": -0.004285,
+        "max_y": 0.012039,
+        "min_z": -0.008992,
+        "max_z": 0.008999,
+        "extent_xyz": [
+          0.015796,
+          0.016324,
+          0.017991
+        ],
+        "centroid_xyz": [
+          -0.004088,
+          0.003877,
+          4e-06
+        ]
+      }
+    }
+  ],
+  "dae_meshes": [
+    {
+      "filename": "FL_link1.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 367733,
+      "sha256": "03281f764bc277811a3ae163d5a775fabed260feb67cefd731340cb4584b7f88",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 2550,
+      "raw_extent_xyz": [
+        0.0455,
+        0.058,
+        0.0705
+      ],
+      "bbox_meters": {
+        "min_x": -0.0132,
+        "max_x": 0.0323,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0274,
+        "max_z": 0.0431,
+        "extent_xyz": [
+          0.0455,
+          0.058,
+          0.0705
+        ]
+      }
+    },
+    {
+      "filename": "FR_link1.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 369698,
+      "sha256": "b4f85981c7ff1b6a6e42edbd40a4b7f2d4cc90659403587edae39e62b9a11219",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 2561,
+      "raw_extent_xyz": [
+        0.0455,
+        0.058,
+        0.0705
+      ],
+      "bbox_meters": {
+        "min_x": -0.0323,
+        "max_x": 0.0132,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0274,
+        "max_z": 0.0431,
+        "extent_xyz": [
+          0.0455,
+          0.058,
+          0.0705
+        ]
+      }
+    },
+    {
+      "filename": "L_link2.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 519685,
+      "sha256": "95f4783ae231ddfeaaa734033524b80120b430bef33e636f0d0b1b439b69c57a",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 3438,
+      "raw_extent_xyz": [
+        0.156496,
+        0.031966,
+        0.0255
+      ],
+      "bbox_meters": {
+        "min_x": -0.015996,
+        "max_x": 0.1405,
+        "min_y": -0.015968,
+        "max_y": 0.015998,
+        "min_z": -0.0047,
+        "max_z": 0.0208,
+        "extent_xyz": [
+          0.156496,
+          0.031966,
+          0.0255
+        ]
+      }
+    },
+    {
+      "filename": "L_link3.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 698404,
+      "sha256": "d9f864ce9b6e9b529813ef985740b3b99729cfef92735b237e119bcf7a35e8c0",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 4475,
+      "raw_extent_xyz": [
+        0.181251,
+        0.029593,
+        0.029
+      ],
+      "bbox_meters": {
+        "min_x": -0.042682,
+        "max_x": 0.138569,
+        "min_y": -0.01199,
+        "max_y": 0.017604,
+        "min_z": -0.0148,
+        "max_z": 0.0142,
+        "extent_xyz": [
+          0.181251,
+          0.029593,
+          0.029
+        ]
+      }
+    },
+    {
+      "filename": "RL_link1.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 364040,
+      "sha256": "ba385f273b96f42c73e234198a1815488749880b61986db10545b4a5c7d89de8",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 2542,
+      "raw_extent_xyz": [
+        0.0455,
+        0.058,
+        0.0705
+      ],
+      "bbox_meters": {
+        "min_x": -0.0132,
+        "max_x": 0.0323,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0229,
+        "max_z": 0.0476,
+        "extent_xyz": [
+          0.0455,
+          0.058,
+          0.0705
+        ]
+      }
+    },
+    {
+      "filename": "RR_link1.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 369102,
+      "sha256": "901ed0b2b453a71750d97d1e7934758503be9c684186f1444162f71f23edc949",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 2563,
+      "raw_extent_xyz": [
+        0.0455,
+        0.058,
+        0.0705
+      ],
+      "bbox_meters": {
+        "min_x": -0.0323,
+        "max_x": 0.0132,
+        "min_y": -0.029,
+        "max_y": 0.029,
+        "min_z": -0.0229,
+        "max_z": 0.0476,
+        "extent_xyz": [
+          0.0455,
+          0.058,
+          0.0705
+        ]
+      }
+    },
+    {
+      "filename": "R_link2.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 522286,
+      "sha256": "dcb1afda919016eec5663731c8b45531efc1d5288f935e31c51434ad246c1ccd",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 3428,
+      "raw_extent_xyz": [
+        0.156315,
+        0.031969,
+        0.0255
+      ],
+      "bbox_meters": {
+        "min_x": -0.015967,
+        "max_x": 0.140347,
+        "min_y": -0.015974,
+        "max_y": 0.015996,
+        "min_z": -0.0208,
+        "max_z": 0.0047,
+        "extent_xyz": [
+          0.156315,
+          0.031969,
+          0.0255
+        ]
+      }
+    },
+    {
+      "filename": "R_link3.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 707632,
+      "sha256": "f8f225d7a21f756f81ab667a18b8733666e92c9d82b0a3aa15257441026a50a7",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 4501,
+      "raw_extent_xyz": [
+        0.181251,
+        0.029593,
+        0.029
+      ],
+      "bbox_meters": {
+        "min_x": -0.042682,
+        "max_x": 0.138569,
+        "min_y": -0.01199,
+        "max_y": 0.017604,
+        "min_z": -0.0142,
+        "max_z": 0.0148,
+        "extent_xyz": [
+          0.181251,
+          0.029593,
+          0.029
+        ]
+      }
+    },
+    {
+      "filename": "base_link.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 1685397,
+      "sha256": "37d4b57a58a8dd48386718a511ded4df4e7ae53c134c52ad3b1cb426194fb797",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 10860,
+      "raw_extent_xyz": [
+        0.387261,
+        0.162002,
+        0.116215
+      ],
+      "bbox_meters": {
+        "min_x": -0.188703,
+        "max_x": 0.198558,
+        "min_y": -0.081001,
+        "max_y": 0.081001,
+        "min_z": -0.063115,
+        "max_z": 0.0531,
+        "extent_xyz": [
+          0.387261,
+          0.162002,
+          0.116215
+        ]
+      }
+    },
+    {
+      "filename": "link4.dae",
+      "format": "collada_dae",
+      "file_size_bytes": 124946,
+      "sha256": "0c5e0f638150121e289820712bcdef65cfd347815bd6af2e8fdba15ddc4d6a2f",
+      "declared_unit_name": "meter",
+      "declared_unit_meter": 1.0,
+      "up_axis": "Z_UP",
+      "vertex_count": 817,
+      "raw_extent_xyz": [
+        0.015715,
+        0.01621,
+        0.017865
+      ],
+      "bbox_meters": {
+        "min_x": -0.01194,
+        "max_x": 0.003775,
+        "min_y": -0.004221,
+        "max_y": 0.011989,
+        "min_z": -0.008932,
+        "max_z": 0.008932,
+        "extent_xyz": [
+          0.015715,
+          0.01621,
+          0.017865
+        ]
+      }
+    }
+  ]
+}

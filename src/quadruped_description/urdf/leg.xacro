@@ -1,0 +1,229 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    Dingo-X 3-DOF Leg Macro (REP-103 Zero Pose, All-Trailing-Knee '<<' Contract)
+      prefix : fl | fr | rl | rr
+      x_sign : +1 (front) | -1 (rear)
+      y_sign : +1 (left)  | -1 (right)
+
+    Joint chain:
+      base_link
+        -> ${prefix}_haa_joint (+X) -> ${prefix}_hip_link
+        -> ${prefix}_hfe_joint (+Y) -> ${prefix}_thigh_link
+        -> ${prefix}_kfe_joint (+Y) -> ${prefix}_shin_link
+        -> ${prefix}_foot_joint (fixed, 0 0 -0.1381) -> ${prefix}_foot_link
+  -->
+  <xacro:macro name="dingo_x_leg" params="prefix x_sign y_sign">
+    <!-- ==================== 1. HAA Joint & Hip Link ==================== -->
+    <joint name="${prefix}_haa_joint" type="revolute">
+      <parent link="base_link"/>
+      <child link="${prefix}_hip_link"/>
+      <origin xyz="${x_sign * half_l_body_x} ${y_sign * half_w_body_y} 0.0" rpy="0 0 0"/>
+      <axis xyz="1 0 0"/>
+      <limit
+        lower="${haa_lower}"
+        upper="${haa_upper}"
+        effort="${servo_effort_limit}"
+        velocity="${servo_velocity_limit}"/>
+      <dynamics damping="${servo_damping}" friction="${servo_friction}"/>
+    </joint>
+
+    <link name="${prefix}_hip_link">
+      <inertial>
+        <origin xyz="0.0 ${y_sign * hip_com_y} 0.0" rpy="0 0 0"/>
+        <mass value="${hip_mass}"/>
+        <inertia
+          ixx="${hip_ixx}" ixy="0.0" ixz="0.0"
+          iyy="${hip_iyy}" iyz="0.0" izz="${hip_izz}"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://quadruped_description/meshes/visual/${prefix}_hip_link.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="dingo_dark_aluminum"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0.008 ${y_sign * 0.012} 0.0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${hip_col_lx} ${hip_col_ly} ${hip_col_lz}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <gazebo reference="${prefix}_hip_link">
+      <visual>
+        <material>
+          <ambient>0.30 0.33 0.38 1.0</ambient>
+          <diffuse>0.34 0.37 0.42 1.0</diffuse>
+          <specular>0.45 0.45 0.50 1.0</specular>
+        </material>
+      </visual>
+    </gazebo>
+
+    <!-- ==================== 2. HFE Joint & Thigh Link ==================== -->
+    <joint name="${prefix}_hfe_joint" type="revolute">
+      <parent link="${prefix}_hip_link"/>
+      <child link="${prefix}_thigh_link"/>
+      <origin xyz="0.0 ${y_sign * l1_hip} 0.0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit
+        lower="${hfe_lower}"
+        upper="${hfe_upper}"
+        effort="${servo_effort_limit}"
+        velocity="${servo_velocity_limit}"/>
+      <dynamics damping="${servo_damping}" friction="${servo_friction}"/>
+    </joint>
+
+    <link name="${prefix}_thigh_link">
+      <inertial>
+        <origin xyz="0.0 0.0 ${thigh_com_z}" rpy="0 0 0"/>
+        <mass value="${thigh_mass}"/>
+        <inertia
+          ixx="${thigh_ixx}" ixy="0.0" ixz="0.0"
+          iyy="${thigh_iyy}" iyz="0.0" izz="${thigh_izz}"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://quadruped_description/meshes/visual/${prefix}_thigh_link.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="dingo_anodized_orange"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0.0 0.0 -0.065" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${thigh_col_radius}" length="${thigh_col_length}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <gazebo reference="${prefix}_thigh_link">
+      <visual>
+        <material>
+          <ambient>0.92 0.36 0.08 1.0</ambient>
+          <diffuse>0.92 0.36 0.08 1.0</diffuse>
+          <specular>0.45 0.30 0.20 1.0</specular>
+        </material>
+      </visual>
+    </gazebo>
+
+    <!-- ==================== 3. KFE Joint & Shin Link ==================== -->
+    <joint name="${prefix}_kfe_joint" type="revolute">
+      <parent link="${prefix}_thigh_link"/>
+      <child link="${prefix}_shin_link"/>
+      <origin xyz="0.0 0.0 ${-l2_thigh}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit
+        lower="${kfe_lower}"
+        upper="${kfe_upper}"
+        effort="${servo_effort_limit}"
+        velocity="${servo_velocity_limit}"/>
+      <dynamics damping="${servo_damping}" friction="${servo_friction}"/>
+    </joint>
+
+    <link name="${prefix}_shin_link">
+      <inertial>
+        <origin xyz="0.0 0.0 ${shin_com_z}" rpy="0 0 0"/>
+        <mass value="${shin_mass}"/>
+        <inertia
+          ixx="${shin_ixx}" ixy="0.0" ixz="0.0"
+          iyy="${shin_iyy}" iyz="0.0" izz="${shin_izz}"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://quadruped_description/meshes/visual/${prefix}_shin_link.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="dingo_charcoal_carbon"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0.0 0.0 -0.065" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${shin_col_radius}" length="${shin_col_length}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <gazebo reference="${prefix}_shin_link">
+      <visual>
+        <material>
+          <ambient>0.13 0.14 0.16 1.0</ambient>
+          <diffuse>0.16 0.17 0.20 1.0</diffuse>
+          <specular>0.30 0.30 0.35 1.0</specular>
+        </material>
+      </visual>
+    </gazebo>
+
+    <!-- ==================== 4. Fixed Foot Joint & Compliant TPU Foot Link ==================== -->
+    <joint name="${prefix}_foot_joint" type="fixed">
+      <parent link="${prefix}_shin_link"/>
+      <child link="${prefix}_foot_link"/>
+      <origin xyz="0.0 0.0 ${-l3_shin}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}_foot_link">
+      <inertial>
+        <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+        <mass value="${foot_mass}"/>
+        <inertia
+          ixx="${foot_inertia}" ixy="0.0" ixz="0.0"
+          iyy="${foot_inertia}" iyz="0.0" izz="${foot_inertia}"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${r_foot}"/>
+        </geometry>
+        <material name="dingo_rubber_tpu"/>
+      </visual>
+
+      <!-- Omitting name= lets sdformat v12 name this cleanly "${prefix}_foot_link_collision"
+           and preserve Gazebo <mu1>/<mu2>/<kp>/<kd>/<minDepth> surface properties verbatim -->
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${r_foot}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Mandatory: prevent sdformat lumping so Gazebo contact sensor stays bound to foot_link -->
+    <gazebo reference="${prefix}_foot_joint">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
+    <!-- TPU Rubber Foot Surface Friction, Compliance & 200 Hz Gazebo Fortress Contact Sensor -->
+    <gazebo reference="${prefix}_foot_link">
+      <visual>
+        <material>
+          <ambient>0.06 0.06 0.07 1.0</ambient>
+          <diffuse>0.08 0.08 0.09 1.0</diffuse>
+          <specular>0.10 0.10 0.10 1.0</specular>
+        </material>
+      </visual>
+      <mu1>0.95</mu1>
+      <mu2>0.95</mu2>
+      <kp>40000.0</kp>
+      <kd>120.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>0.2</maxVel>
+      <sensor name="${prefix}_contact_sensor" type="contact">
+        <always_on>true</always_on>
+        <update_rate>200</update_rate>
+        <topic>/quadruped/gz_contacts/${prefix}</topic>
+        <contact>
+          <collision>${prefix}_foot_link_collision</collision>
+          <topic>/quadruped/gz_contacts/${prefix}</topic>
+        </contact>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>
